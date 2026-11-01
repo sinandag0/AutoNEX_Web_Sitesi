@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64" role="img" aria-label="AutoNEX">
+  <defs>
+    <linearGradient id="anx-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22E4F0"/>
+      <stop offset="0.5" stop-color="#4F8CFF"/>
+      <stop offset="1" stop-color="#8A4DF0"/>
+    </linearGradient>
+    <linearGradient id="anx-t" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22E4F0"/>
+      <stop offset="1" stop-color="#8A4DF0"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 4h28a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H24l-12 10v-10.6A14 14 0 0 1 4 36V18A14 14 0 0 1 18 4z" fill="url(#anx-g)"/>
+  <path d="M25 17l12 10-12 10" fill="none" stroke="#F7FAFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="45" cy="37" r="4" fill="#F7FAFF"/>
+  <text x="76" y="44" font-family="Outfit, 'Segoe UI', Arial, sans-serif" font-size="38" letter-spacing="-0.5"><tspan font-weight="400" fill="#EEF2F8">Auto</tspan><tspan font-weight="800" fill="url(#anx-t)">NEX</tspan></text>
+</svg>

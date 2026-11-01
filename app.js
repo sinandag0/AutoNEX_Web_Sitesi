@@ -4,34 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Header Scroll Blur Effect
-  const header = document.getElementById('header');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  });
-
-  // 2. Mobile Menu Toggle
-  const mobileToggle = document.getElementById('mobile-toggle');
-  const navMenu = document.getElementById('nav-menu');
-  if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', () => {
-      const isDisplayed = navMenu.style.display === 'flex';
-      navMenu.style.display = isDisplayed ? 'none' : 'flex';
-      navMenu.style.flexDirection = 'column';
-      navMenu.style.position = 'absolute';
-      navMenu.style.top = '100%';
-      navMenu.style.left = '0';
-      navMenu.style.width = '100%';
-      navMenu.style.background = 'rgba(7, 9, 14, 0.95)';
-      navMenu.style.padding = '1.5rem';
-      navMenu.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
-      navMenu.style.backdropFilter = 'blur(16px)';
-    });
-  }
+  // Üst menü ve mobil menü site.js içinde.
 
   // 3. Interactive Asistan Simulator Data & Intelligent Logic
   const scenarios = {
@@ -161,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sectors: 'Klinik & sağlık, yerel hizmet & temizlik, e-ticaret, gayrimenkul, otomotiv, otel & restoran, turizm ve hukuk büroları başta olmak üzere; Instagram DM, WhatsApp veya web sitesinden müşteriyle mesajlaşan sektörlerin çoğuna uyarlanabilir.',
         security: 'Veri güvenliği en yüksek önceliğimizdir 🔒 Müşteri mesajlarınız sadece asistanın çalışması için kullanılır, satılmaz ve üçüncü kişilerle paylaşılmaz. Hesabınıza şifreyle değil, Meta\'nın resmi izin ekranıyla bağlanırız.',
         handover: 'Herhangi bir anda müşteri özel bir durum belirttiğinde veya canlı bir yetkili ile görüşmek istediğinde; yapay zeka saniyeler içinde sessize geçer ve canlı temsilcinizin paneline WhatsApp/Telegram üzerinden anında alarm bildirimi düşürür.',
-        hours: 'Kurumsal danışmanlık ekibimiz hafta içi 09:00 - 18:30 saatleri arasında hizmet vermektedir. AI altyapımız ise 7/24 aktiftir.'
+        hours: 'Ekibimiz her gün 09:00 - 18:00 saatleri arasında hizmet vermektedir. WhatsApp yapay zeka asistanımız ise 7/24 aktiftir.'
       }
     }
   };
@@ -677,7 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const moduleVal = moduleSelect ? moduleSelect.value : 'Belirtilmedi';
       const notes = document.getElementById('form-notes').value || 'Detaylı analiz ve fiyatlandırma talep edildi.';
 
-      const mailSubject = encodeURIComponent(`[AutoNEX Teklif Talebi] - ${business}`);
+      const mailSubject = encodeURIComponent(`[AutoNEX Görüşme Talebi] - ${business}`);
       const mailBody = encodeURIComponent(
         `Merhaba AutoNEX Ekibi,\n\n` +
         `Web siteniz üzerinden yeni bir keşif ve teklif talebinde bulunuyorum.\n\n` +
@@ -710,10 +683,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!successNotice) {
           successNotice = document.createElement('div');
           successNotice.id = 'form-success-notice';
-          successNotice.style.cssText = 'background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 1rem; color: #34d399; font-size: 0.9rem; text-align: center; margin-top: 1rem;';
+          successNotice.style.cssText = 'background: #E8F8EE; border: 1px solid #C6EBD4; border-radius: 12px; padding: 1rem; color: #137A3B; font-size: 0.9rem; text-align: center; margin-top: 1rem;';
           leadForm.parentNode.appendChild(successNotice);
         }
-        successNotice.innerHTML = `<strong>✓ Keşif Talebiniz Başarıyla Kaydedildi!</strong><br>İnceleme ekibimiz en geç 2 saat içinde <u>${email}</u> adresinize detaylı çalışma planını ve teklif dokümanını iletecektir.`;
+        successNotice.innerHTML = `<strong>✓ E-posta uygulamanız açıldı.</strong><br>Mesajı gönderdiğinizde talebiniz bize ulaşır. En kısa sürede <u>${email}</u> adresinize dönüş yaparız.`;
 
         submitBtn.innerHTML = originalText;
         submitBtn.style.background = '';
