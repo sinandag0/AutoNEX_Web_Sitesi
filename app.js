@@ -665,7 +665,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `İyi çalışmalar.`
       );
 
-      const mailtoUrl = `mailto:info@autonex.net.tr?subject=${mailSubject}&body=${mailBody}`;
+      const mailtoUrl = `mailto:autonex.n@gmail.com?subject=${mailSubject}&body=${mailBody}`;
       
       // UX feedback in button
       const submitBtn = leadForm.querySelector('button[type="submit"]');

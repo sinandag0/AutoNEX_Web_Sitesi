@@ -16,7 +16,7 @@ Bu dosya, Sinan Dağ oturumu kapattıktan sonra geri döndüğünde ("Barlas, we
   - `app.js` — Çoklu sektör senaryoları, typing indicator, mailto tetikleyici
 - [x] **Yerel Git Reposu Kuruldu:** İlk commit atıldı (`d79f39d`).
 - [x] **GitHub Reposu Açıldı ve Push Edildi:** `https://github.com/sinandag0/AutoNEX_Web_Sitesi` (Branch: `main`).
-- [x] **E-posta & İletişim Eşleşmesi:** Sitedeki tüm resmi e-posta referansları `info@autonex.net.tr` olarak bağlandı.
+- [x] **E-posta & İletişim Eşleşmesi:** Sitedeki tüm resmi e-posta referansları `autonex.n@gmail.com` olarak bağlandı.
 - [x] **WhatsApp İletişim Hattı Bağlandı:** `+90 541 875 02 88` numarası ana sayfa ve iletişim sayfasına bağlandı.
 - [x] **Vercel Canlı Dağıtımı:** `https://autonex-web-sitesi.vercel.app` adresinde yayında.
 - [x] **Turhost DNS & NS Yönlendirmesi:** `dns1.turhost.com` / `dns2.turhost.com` ve Vercel IP/CNAME kayıtları tamamlandı.

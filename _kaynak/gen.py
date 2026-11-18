@@ -33,8 +33,6 @@ def header(active):
     res = ('<div class="dropdown">'
            '<a href="sss.html"><span class="di">❓</span><span><strong>Sıkça Sorulan Sorular</strong><span>Kurulum, ücret ve güvenlik</span></span></a>'
            '<a href="hakkimizda.html#surec"><span class="di">🧭</span><span><strong>Nasıl Çalışırız</strong><span>Görüşmeden canlıya adım adım</span></span></a>'
-           '<a href="kvkk.html"><span class="di">🔒</span><span><strong>KVKK Aydınlatma Metni</strong><span>Kişisel verilerin işlenmesi</span></span></a>'
-           '<a href="gizlilik.html"><span class="di">🛡️</span><span><strong>Gizlilik Politikası</strong><span>Verileriniz nasıl korunur</span></span></a>'
            '</div>')
     hz = drop(SERVICES, svc_url)[:-6] + '<a href="cozumler.html" style="grid-column:1/-1;justify-content:center"><span><strong style="color:var(--blue)">Tüm hizmetleri görün →</strong></span></a></div>'
     sk = drop(SECTORS, sec_url)[:-6] + '<a href="sektorler.html" style="grid-column:1/-1;justify-content:center"><span><strong style="color:var(--blue)">Tüm sektörleri görün →</strong></span></a></div>'
@@ -69,7 +67,7 @@ def footer():
           <p>İşletmeler için yapay zeka otomasyonları. Mesaj asistanından çağrı merkezine, kurar ve takip ederiz. Düziçi, Osmaniye.</p>
           <ul style="margin-top:1rem">
             <li><a href="tel:+905418750288">+90 541 875 02 88</a></li>
-            <li><a href="mailto:info@autonex.net.tr">info@autonex.net.tr</a></li>
+            <li><a href="mailto:autonex.n@gmail.com">autonex.n@gmail.com</a></li>
             <li>Her gün 09:00 - 18:00</li>
             <li>WhatsApp asistanı 7/24</li>
           </ul>
@@ -85,7 +83,6 @@ def footer():
       </div>
       <div class="foot-bottom">
         <span>© <span data-year>2026</span> AutoNEX. Tüm hakları saklıdır.</span>
-        <span><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="hizmet-sozlesmesi.html">Hizmet Sözleşmesi</a></span>
       </div>
     </div>
   </footer>
@@ -333,9 +330,12 @@ LINKMAP = {'cozumler.html#mesaj': svc_url('mesaj-asistani'), 'cozumler.html#icer
            'cozumler.html#operasyon': svc_url('operasyon-takip'), 'sektorler.html#guzellik': sec_url('guzellik-klinik'), 'sektorler.html#yerel': sec_url('temizlik-yerel-hizmet'),
            'sektorler.html#turizm': sec_url('otel-turizm'), 'sektorler.html#emlak': sec_url('emlak'), 'sektorler.html#eticaret': sec_url('eticaret'),
            'sektorler.html#icerik-uretici': sec_url('icerik-ureticileri'), 'sektorler.html#egitim': sec_url('egitim-topluluk')}
+# Hukuki sayfalar şimdilik yayına alınmaz (Sinan kararı 2026-11-18). Kaynakları pages/ içinde durur.
+# Geri açmak için bu kümeyi boşaltıp menü ve footer satırlarını geri ekleyin.
+EXCLUDE = {'kvkk.html', 'gizlilik.html', 'hizmet-sozlesmesi.html'}
 n = 0
 for fn in sorted(os.listdir(os.path.join(HERE, 'pages'))):
-    if not fn.endswith('.html'): continue
+    if not fn.endswith('.html') or fn in EXCLUDE: continue
     raw = open(os.path.join(HERE, 'pages', fn), encoding='utf-8').read()
     m = re.match(r'<!--meta (.*?)-->\n', raw, re.S)
     title, desc, active, scripts = [x.strip() for x in m.group(1).split('||')]
