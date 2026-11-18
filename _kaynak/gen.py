@@ -322,7 +322,14 @@ def overview_sectors():
     return page('Sektörler | AutoNEX', 'Güzellik, temizlik, otel, emlak, e-ticaret, içerik üreticileri ve eğitim için yapay zeka otomasyonları.', 'sektor', '', body)
 
 # ---------- üretim ----------
+def hero_bg(name):
+    if name.startswith('sektor'): return 'sektorler'
+    if name.startswith('hizmet-') or name == 'cozumler.html': return 'hizmetler'
+    return {'hakkimizda.html': 'hakkimizda', 'neden-autonex.html': 'hakkimizda', 'iletisim.html': 'iletisim', 'sss.html': 'sss', 'demo.html': 'demo'}.get(name, 'genel' if name == 'kvkk.html' else None)
+
 def write(name, content):
+    b = hero_bg(name)
+    if b: content = content.replace('<section class="page-hero', f'<section class="page-hero bg-{b}', 1)
     open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n').write(content)
 
 LINKMAP = {'cozumler.html#mesaj': svc_url('mesaj-asistani'), 'cozumler.html#icerik': svc_url('video-icerik'), 'cozumler.html#yayin': svc_url('sosyal-medya-yayini'),
