@@ -83,6 +83,7 @@ def footer():
       </div>
       <div class="foot-bottom">
         <span>© <span data-year>2026</span> AutoNEX. Tüm hakları saklıdır.</span>
+        <span><a href="kvkk.html">KVKK Aydınlatma Metni</a></span>
       </div>
     </div>
   </footer>
@@ -332,7 +333,7 @@ LINKMAP = {'cozumler.html#mesaj': svc_url('mesaj-asistani'), 'cozumler.html#icer
            'sektorler.html#icerik-uretici': sec_url('icerik-ureticileri'), 'sektorler.html#egitim': sec_url('egitim-topluluk')}
 # Hukuki sayfalar şimdilik yayına alınmaz (Sinan kararı 2026-11-18). Kaynakları pages/ içinde durur.
 # Geri açmak için bu kümeyi boşaltıp menü ve footer satırlarını geri ekleyin.
-EXCLUDE = {'kvkk.html', 'gizlilik.html', 'hizmet-sozlesmesi.html'}
+EXCLUDE = {'gizlilik.html', 'hizmet-sozlesmesi.html'}
 n = 0
 for fn in sorted(os.listdir(os.path.join(HERE, 'pages'))):
     if not fn.endswith('.html') or fn in EXCLUDE: continue
