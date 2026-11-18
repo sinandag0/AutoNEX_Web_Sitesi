@@ -3,9 +3,9 @@
 
 SERVICES = [
     {
-        'slug': 'mesaj-asistani', 'icon': '💬', 'title': 'Mesaj Asistanları', 'menu': 'Instagram, WhatsApp ve web’de 7/24 cevap',
+        'slug': 'mesaj-asistani', 'icon': '💬', 'title': 'Mesaj Asistanları', 'menu': 'Instagram, WhatsApp ve web’de hızlı cevap',
         'h1': 'Müşteriniz yazdığı an cevap alsın',
-        'lead': 'Instagram, WhatsApp ve web sitenize gelen mesajlara 7/24, işletmenizin diliyle cevap veren yapay zeka asistanı. Sadece onayladığınız bilgilerle konuşur, karar gereken yerde konuşmayı size devreder.',
+        'lead': 'Instagram, WhatsApp ve web sitenize gelen mesajlara işletmenizin diliyle cevap veren yapay zeka asistanı. Sadece onayladığınız bilgilerle konuşur, karar gereken yerde konuşmayı size devreder.',
         'features': [
             ('Fiyat ve hizmet bilgisi', 'Fiyat listeniz, hizmetleriniz, adresiniz ve çalışma saatleriniz öğretilir.'),
             ('Size devir', 'Pazarlık, şikayet veya özel talep gelince konuşmayı size bırakır.'),
@@ -181,15 +181,15 @@ SECTORS = [
         'lead': 'Danışanlar fiyat, kapalı gün ve işlem detayı sorar, çoğu zaman siz işlemdeyken. Asistan salonunuzun sıcak dilinde cevap verir, uzman gereken konuları size iletir.',
         'pains': [('İşlem sırasında gelen mesaj', 'Elleriniz doluyken mesajlar saatlerce bekler.'), ('Hep aynı sorular', 'Fiyat, seans sayısı, kapalı gün. Her gün aynı cevaplar.'), ('Düzenli içerik ihtiyacı', 'Önce ve sonra videoları için zaman bulmak zor.')],
         'services': ['mesaj-asistani', 'cagri-merkezi', 'video-icerik', 'yorum-itibar'],
-        'example': ('Düziçi’ndeki bir güzellik merkezinden gerçek cevap', 'Pazar günü açık mısınız?', 'Pazar günleri kapalıyız canım 🌸 Pazartesi’den Cumartesi’ye 09:00 - 18:30 saatleri arasında hizmet vermekteyiz.'),
+        'example': ('Güzellik merkezi asistanından örnek cevap', 'Pazar günü açık mısınız?', 'Pazar günleri kapalıyız canım 🌸 Pazartesi’den Cumartesi’ye 09:00 - 18:30 saatleri arasında hizmet vermekteyiz.'),
     },
     {
         'slug': 'temizlik-yerel-hizmet', 'icon': '🧽', 'title': 'Temizlik ve Yerel Hizmet', 'menu': 'Fiyat, bölge ve iş takibi',
         'h1': 'Temizlik ve yerel hizmet işletmeleri için yapay zeka',
-        'lead': 'Koltuk yıkama, ev temizliği, nakliyat ve tadilatta müşteri önce fiyatı ve bölgeyi sorar. Asistan fiyat listenizden cevap verir, bölge dışı adreste veya pazarlıkta size devreder.',
+        'lead': 'Koltuk temizliği, ev temizliği, nakliyat ve tadilatta müşteri önce fiyatı ve bölgeyi sorar. Asistan fiyat listenizden cevap verir, bölge dışı adreste veya pazarlıkta size devreder.',
         'pains': [('Sahadayken telefona bakamamak', 'İş başındayken gelen müşteri başka firmaya yazar.'), ('Bölge dışı talepler', 'Hizmet vermediğiniz yerden gelen sorulara zaman gider.'), ('Pazarlık', 'Fiyat kırma talepleri sizin kararınızı ister.')],
         'services': ['mesaj-asistani', 'video-icerik', 'satis-musteri-bulma', 'crm'],
-        'example': ('Dağ Temizlik asistanından gerçek cevap', 'Evim Osmaniye merkezde, 4 tane 3’lü koltuk ne kadara yıkarsınız?', 'Düziçi dışına yol masrafıyla gelebiliyoruz. Net fiyatı ve uygun günü Sinan Bey size buradan iletecek, hemen kendisine haber veriyorum.'),
+        'example': ('Temizlik firması asistanından örnek cevap', 'Evim merkezde, 4 tane 3’lü koltuk ne kadara temizlersiniz?', 'Hizmet bölgemizin dışına yol masrafıyla gelebiliyoruz. Net fiyatı ve uygun günü işletme sahibi size buradan iletecek, hemen kendisine haber veriyorum.'),
     },
     {
         'slug': 'otel-turizm', 'icon': '🏨', 'title': 'Otel, Villa ve Turizm', 'menu': 'Çok dilli misafir iletişimi',

@@ -64,12 +64,11 @@ def footer():
       <div class="foot-grid foot-5">
         <div>
           <a href="index.html" class="logo"><img src="assets/logo-icon.svg" alt="" width="34" height="34"><span>Auto<b>NEX</b></span></a>
-          <p>İşletmeler için yapay zeka otomasyonları. Mesaj asistanından çağrı merkezine, kurar ve takip ederiz. Düziçi, Osmaniye.</p>
+          <p>İşletmeler için yapay zeka otomasyonları. Mesaj asistanından çağrı merkezine, kurar ve takip ederiz. Tamamen online hizmet.</p>
           <ul style="margin-top:1rem">
             <li><a href="tel:+905418750288">+90 541 875 02 88</a></li>
             <li><a href="mailto:autonex.n@gmail.com">autonex.n@gmail.com</a></li>
-            <li>Her gün 09:00 - 18:00</li>
-            <li>WhatsApp asistanı 7/24</li>
+            <li>Her gün 08:00 - 24:00</li>
           </ul>
         </div>
         <div><h4>Hizmetler</h4><ul>{svc}</ul></div>
@@ -140,9 +139,9 @@ MOCKS = {
       <div class="msg in">Baza başlığını ne kadara yıkıyorsunuz?</div>
       <div class="msg out">Baza başlığı tek kişilik tam kumaş 150 TL, çift kişilik tam kumaş 300 TL’dir. Fotoğrafını atarsanız net söyleyelim.</div>
       <div class="msg in">Biraz indirim olur mu?</div>
-      <div class="msg out">Hemen Sinan Bey’e iletiyorum, en kısa sürede buradan dönüş yapacaktır.</div>
+      <div class="msg out">Hemen işletme sahibine iletiyorum, en kısa sürede buradan dönüş yapacaktır.</div>
       <div class="msg sys">Pazarlık algılandı. İşletme sahibine bildirim gönderildi.</div></div>
-      <p class="note-sm">Dağ Temizlik asistanının gerçek cevaplarından, kısaltılmıştır.</p>''',
+      <p class="note-sm">Örnek konuşma, kısaltılmıştır.</p>''',
     'inbox': '''<div class="mock"><div class="mock-h"><span>WhatsApp · Ortak gelen kutusu</span><span class="tag">3 temsilci çevrim içi</span></div>
       <div class="mrow"><span><b>Rezervasyon sorusu</b><small>Asistan karşıladı · Ayşe’ye atandı</small></span><span class="tag b">Satış</span></div>
       <div class="mrow"><span><b>Kargo nerede?</b><small>Asistan cevapladı</small></span><span class="tag">Kapandı</span></div>
@@ -155,7 +154,7 @@ MOCKS = {
       <div class="msg sys">Görüşme özeti WhatsApp’tan işletme sahibine gönderildi.</div></div>
       <p class="note-sm">Örnek senaryo.</p>''',
     'crm': '''<div class="mock"><div class="mock-h"><span>Müşteri takibi</span><span class="tag b">Bu hafta</span></div>
-      <div class="mrow"><span><b>Yeni talep · Instagram</b><small>Koltuk takımı yıkama, Düziçi</small></span><span class="tag b">Yeni</span></div>
+      <div class="mrow"><span><b>Yeni talep · Instagram</b><small>Temizlik hizmeti teklifi</small></span><span class="tag b">Yeni</span></div>
       <div class="mrow"><span><b>Teklif verildi · WhatsApp</b><small>Yarın tekrar aranacak</small></span><span class="tag v">Takipte</span></div>
       <div class="mrow"><span><b>Web formu</b><small>Kurumsal temizlik teklifi</small></span><span class="tag b">Yeni</span></div>
       <div class="mrow"><span><b>Telefon</b><small>İş tamamlandı, ödeme alındı</small></span><span class="tag">Kazanıldı</span></div></div>
@@ -173,9 +172,9 @@ MOCKS = {
       <div class="mrow"><span><b>TikTok · Teşekkür</b><small>Olumlu geri bildirim</small></span><span class="tag">Bilgi</span></div></div>
       <p class="note-sm">Örnek ekran.</p>''',
     'leads': '''<div class="mock"><div class="mock-h"><span>Yeni adaylar</span><span class="tag b">Onayınızda</span></div>
-      <div class="mrow"><span><b>Kafe · Düziçi</b><small>Web sitesi yok, Google puanı yüksek</small></span><span class="tag">Uygun</span></div>
-      <div class="mrow"><span><b>Kuaför · Osmaniye</b><small>Instagram aktif, mesajlara geç dönüyor</small></span><span class="tag">Uygun</span></div>
-      <div class="mrow"><span><b>Oto servis · Kadirli</b><small>İletişim bilgisi eksik</small></span><span class="tag v">Kontrol</span></div></div>
+      <div class="mrow"><span><b>Kafe</b><small>Web sitesi yok, Google puanı yüksek</small></span><span class="tag">Uygun</span></div>
+      <div class="mrow"><span><b>Kuaför</b><small>Instagram aktif, mesajlara geç dönüyor</small></span><span class="tag">Uygun</span></div>
+      <div class="mrow"><span><b>Oto servis</b><small>İletişim bilgisi eksik</small></span><span class="tag v">Kontrol</span></div></div>
       <p class="note-sm">Örnek ekran.</p>''',
     'monitor': '''<div class="mock"><div class="mock-h"><span>Kontrol merkezi</span><span class="tag">Tüm sistemler çalışıyor</span></div>
       <div class="mrow"><span><b>Tahsilat özeti</b><small>Pazartesi, Perşembe, Cumartesi</small></span><span class="ok">Gönderildi</span></div>
