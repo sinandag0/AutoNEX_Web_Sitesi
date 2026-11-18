@@ -414,3 +414,23 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
 .phone-col .phone-chat { min-height: 380px; }
 .sector-tag { font-size: 0.82rem; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line); padding: 0.25rem 0.9rem; border-radius: 999px; }
 @media (max-width: 1000px) { .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; justify-content: flex-start; gap: 18px; padding: 0.5rem 4px 1rem; -webkit-overflow-scrolling: touch; } .phone-col { flex: 0 0 min(300px, 82vw); scroll-snap-align: center; } .phone-col.mid { transform: none; } }
+
+/* ---- Telefon cilası ---- */
+.phone { background: #11172E; border-radius: 40px; padding: 9px; border: 1px solid #2A3355; box-shadow: 0 30px 60px -20px rgba(30,40,90,.45), 0 8px 20px -8px rgba(14,21,48,.3), inset 0 0 0 1px rgba(255,255,255,.06); overflow: hidden; }
+.phone-status { display: flex; justify-content: space-between; align-items: center; background: #EDF4F0; border-radius: 32px 32px 0 0; padding: 0.55rem 1.3rem 0.2rem; font-size: 0.72rem; font-weight: 700; color: var(--ink); position: relative; }
+.phone-status .notch { position: absolute; left: 50%; top: 6px; width: 64px; height: 16px; border-radius: 10px; background: #11172E; transform: translateX(-50%); }
+.phone-status .st-r { display: flex; gap: 5px; align-items: center; fill: var(--ink); color: var(--ink); }
+.phone-top { border-radius: 0; padding: 0.55rem 0.9rem 0.7rem; background: #EDF4F0; border-bottom: 1px solid #D9E4DE; gap: 8px; }
+.phone-top .back { font-size: 1.5rem; line-height: 1; color: #2B8C5A; margin-right: -2px; }
+.phone-top small { color: #2B8C5A; font-weight: 600; }
+.phone-chat { border-radius: 0 0 30px 30px; background-color: #E8EFEA; background-image: radial-gradient(rgba(14,21,48,.05) 1px, transparent 1px); background-size: 14px 14px; min-height: 400px; padding: 1rem 0.75rem 1.4rem; }
+.pm { font-size: 0.84rem; line-height: 1.45; padding: 0.5rem 0.7rem 0.3rem; }
+.pm i { display: flex; justify-content: flex-end; gap: 4px; align-items: center; }
+.pm .tk { font-style: normal; color: #2B9AD8; font-size: 0.68rem; letter-spacing: -2px; margin-right: 2px; }
+@media (prefers-reduced-motion: no-preference) { .pm { opacity: 0; transform: translateY(6px); animation: pmIn .5s ease forwards; animation-delay: var(--d, 0s); } }
+@keyframes pmIn { to { opacity: 1; transform: none; } }
+.phone-col:not(.mid) .phone { box-shadow: 0 18px 36px -18px rgba(30,40,90,.35); }
+.phone-col:not(.mid) { opacity: .94; }
+.phones { align-items: start; padding-top: 0.5rem; }
+.phone-col.mid { transform: scale(1.07); margin-top: 0.4rem; }
+.phones + .note { margin-top: 1.6rem; }
