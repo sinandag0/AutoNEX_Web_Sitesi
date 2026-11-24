@@ -98,3 +98,100 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// Çekirdek animasyonu (Barlas paneli çekirdeğinin görsel dili). Canvas, requestAnimationFrame, cihaz piksel oranı,
+// sekme gizliyken ve ekran dışındayken duraklar, reduced-motion'da tek kare.
+(() => {
+  const cv = document.querySelector('.rx-cv');
+  if (!cv) return;
+  const cx = cv.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const BLUE = [95, 175, 255], VIOLET = [160, 120, 255];
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  let S = 0, D = 1, visible = true, raf = 0, t0 = performance.now();
+  // sabit (rastgele ama titremeyen) parçacıklar
+  const parts = Array.from({ length: 80 }, (_, i) => {
+    const s = Math.sin(i * 91.7) * 43758.5453; const f = s - Math.floor(s);
+    return { a: f * Math.PI * 2, r: 1.0 + ((i * 37) % 100) / 100 * 0.95, h: ((i * 53) % 100) / 100 * 0.3, hiz: (0.0004 + ((i * 29) % 100) / 100 * 0.0012) * (i % 2 ? -1 : 1), b: 0.6 + ((i * 17) % 100) / 100 * 1.2 };
+  });
+  const RINGS = [
+    { r: 2.02, hiz: 0, parca: 1, bos: 0, kal: 1, c: BLUE, al: 0.22 },        // ince düz halka
+    { r: 1.86, hiz: 0.1, parca: 28, bos: 0.5, kal: 1.2, c: BLUE, al: 0.45 },    // kesikli halka
+    { r: 1.7, hiz: -0.25, parca: 12, bos: 0.35, kal: 2, c: VIOLET, al: 0.4 },
+    { r: 1.45, hiz: 0.5, parca: 2, bos: 0.9, kal: 1.5, c: BLUE, al: 0.55 },
+    { r: 1.25, hiz: -0.8, parca: 60, bos: 0.55, kal: 3, c: VIOLET, al: 0.35 }
+  ];
+
+  function size() {
+    D = Math.min(window.devicePixelRatio || 1, 2);
+    S = cv.clientWidth;
+    cv.width = Math.round(S * D); cv.height = Math.round(S * D);
+    cx.setTransform(D, 0, 0, D, 0, 0);
+  }
+
+  function frame(now) {
+    const t = reduce.matches ? 2.2 : (now - t0) / 1000;
+    const R = S / 2 / 2.42;           // en dış tik çizgisi kutunun içinde kalır
+    const en = 0.16 + Math.sin(t * 1.2) * 0.05;   // sakin nefes
+    cx.clearRect(0, 0, S, S);
+    cx.save(); cx.translate(S / 2, S / 2);
+
+    // halkalar
+    for (const hk of RINGS) {
+      const rr = R * hk.r * (1 + en * 0.03), aci = t * hk.hiz, dilim = Math.PI * 2 / hk.parca;
+      cx.strokeStyle = rgba(hk.c, hk.al + en * 0.4); cx.lineWidth = hk.kal;
+      if (hk.parca === 1) { cx.beginPath(); cx.arc(0, 0, rr, 0, Math.PI * 2); cx.stroke(); continue; }
+      for (let i = 0; i < hk.parca; i++) {
+        cx.beginPath(); cx.arc(0, 0, rr, aci + i * dilim, aci + i * dilim + dilim * (1 - hk.bos)); cx.stroke();
+      }
+    }
+    // tik işaretleri
+    cx.strokeStyle = rgba(BLUE, 0.35); cx.lineWidth = 1;
+    for (let i = 0; i < 72; i++) {
+      const a = i / 72 * Math.PI * 2 + t * 0.05, uz = i % 6 === 0 ? S * 0.025 : S * 0.01, r1 = R * 2.2;
+      cx.beginPath(); cx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); cx.lineTo(Math.cos(a) * (r1 + uz), Math.sin(a) * (r1 + uz)); cx.stroke();
+    }
+    // yörünge parçacıkları
+    for (const p of parts) {
+      if (!reduce.matches) p.a += p.hiz;
+      const rr = R * p.r * 1.0, x = Math.cos(p.a) * rr, y = Math.sin(p.a) * rr * (0.9 + p.h);
+      cx.fillStyle = rgba(BLUE, 0.5); cx.beginPath(); cx.arc(x, y, p.b, 0, 7); cx.fill();
+    }
+    // yumuşak parlayan merkez (yazıyı boğmasın diye renkli, beyaz değil)
+    const ic = cx.createRadialGradient(0, 0, 0, 0, 0, R * 1.15);
+    ic.addColorStop(0, rgba([60, 110, 230], 0.8)); ic.addColorStop(0.55, rgba(BLUE, 0.4 + en * 0.4)); ic.addColorStop(1, rgba(BLUE, 0));
+    cx.fillStyle = ic; cx.beginPath(); cx.arc(0, 0, R * 1.2, 0, 7); cx.fill();
+    // yazının arkası: koyu yumuşak disk
+    const dk = cx.createRadialGradient(0, 0, 0, 0, 0, R * 1.02);
+    dk.addColorStop(0, 'rgba(3,6,26,0.7)'); dk.addColorStop(0.75, 'rgba(3,6,26,0.5)'); dk.addColorStop(1, 'rgba(3,6,26,0)');
+    cx.fillStyle = dk; cx.beginPath(); cx.arc(0, 0, R * 1.05, 0, 7); cx.fill();
+    // altıgen çekirdek çizgisi
+    cx.shadowBlur = 10; cx.shadowColor = rgba(BLUE, 1); cx.strokeStyle = rgba([150, 215, 255], 0.55); cx.lineWidth = 1.2;
+    cx.beginPath();
+    for (let i = 0; i <= 6; i++) {
+      const a = i / 6 * Math.PI * 2 + t * 0.3, rr = R * 0.93;
+      i ? cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : cx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    cx.stroke();
+    // kendi kendine dalgalanan sakin halka
+    cx.beginPath();
+    for (let i = 0; i <= 180; i++) {
+      const a = i / 180 * Math.PI * 2;
+      const d = Math.sin(a * 6 + t * 2) * Math.sin(a * 3 - t * 1.4) * en * R * 0.2 + Math.sin(a * 17 + t * 4) * en * R * 0.04;
+      const rr = R * 1.08 + d;
+      i ? cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : cx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    cx.strokeStyle = rgba(BLUE, 0.85); cx.lineWidth = 1.5; cx.shadowBlur = 16; cx.stroke(); cx.shadowBlur = 0;
+    cx.restore();
+  }
+
+  function loop(now) { raf = 0; frame(now); if (visible && !document.hidden && !reduce.matches) raf = requestAnimationFrame(loop); }
+  function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+
+  size(); frame(performance.now());
+  addEventListener('resize', () => { size(); frame(performance.now()); });
+  document.addEventListener('visibilitychange', kick);
+  if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) kick(); }).observe(cv);
+  reduce.addEventListener && reduce.addEventListener('change', () => { frame(performance.now()); kick(); });
+  kick();
+})();

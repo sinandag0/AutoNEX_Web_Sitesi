@@ -6,7 +6,7 @@ Stil: hub.css, davranış: hub.js (sadece DARK_PAGES sayfalarında yüklenir).
 import os, re
 from veri import SERVICES, SECTORS
 
-HUB_V = '20261124k'
+HUB_V = '20261124l'
 DARK_PAGES = {'index.html', 'hizmet-mesaj-asistani.html'}
 HUB_SERVICES = {'mesaj-asistani'}
 
@@ -37,17 +37,9 @@ def core(big, small):
 
 
 def reactor(big, small):
-    """Ana sayfa hub merkezi: ark reaktoru (onden gorunum): 10 bakir bobin, oval delikli halka, 3 kollu braket.
-    Saf CSS, dekoratif (aria-hidden). Referans gorsel siteye konmaz, kendi cizimimiz."""
-    bob = ''.join(f'<i class="b" style="--a:{36 * k}deg"></i>' for k in range(10))
-    hol = ''.join(f'<i class="h" style="--a:{round(360 * k / 22, 2)}deg"></i>' for k in range(22))
-    arm = ''.join(f'<i class="a" style="--a:{120 * k}deg"></i>' for k in range(3))
-    return ('<div class="hub-core reactor" aria-hidden="true"><div class="rx-flat">'
-            '<span class="rx-rim"></span><span class="rx-light"></span><span class="rx-wire"></span>' + bob +
-            '<span class="rx-plate"></span>' + hol + '<span class="rx-bed"></span>'
-            '<span class="rx-sil s1"></span><span class="rx-sil s2"></span><span class="rx-sil s3"></span><span class="rx-core"></span>' + arm +
-            '<span class="rx-glass"></span>'
-            f'<span class="rx-in"><b>{big}</b><small>{small}</small></span></div></div>')
+    """Ana sayfa hub merkezi: Barlas paneli cekirdegi tarzi canvas animasyonu (hub.js cizer) + gercek HTML yazi."""
+    return ('<div class="hub-core reactor"><canvas class="rx-cv" aria-hidden="true"></canvas>'
+            f'<div class="rx-in"><b>{big}</b><small>{small}</small></div></div>')
 
 
 def hub_home():
