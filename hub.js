@@ -165,23 +165,6 @@
     const dk = cx.createRadialGradient(0, 0, 0, 0, 0, R * 1.02);
     dk.addColorStop(0, 'rgba(3,6,26,0.7)'); dk.addColorStop(0.75, 'rgba(3,6,26,0.5)'); dk.addColorStop(1, 'rgba(3,6,26,0)');
     cx.fillStyle = dk; cx.beginPath(); cx.arc(0, 0, R * 1.05, 0, 7); cx.fill();
-    // altıgen çekirdek çizgisi
-    cx.shadowBlur = 10; cx.shadowColor = rgba(BLUE, 1); cx.strokeStyle = rgba([150, 215, 255], 0.55); cx.lineWidth = 1.2;
-    cx.beginPath();
-    for (let i = 0; i <= 6; i++) {
-      const a = i / 6 * Math.PI * 2 + t * 0.3, rr = R * 0.93;
-      i ? cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : cx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
-    }
-    cx.stroke();
-    // kendi kendine dalgalanan sakin halka
-    cx.beginPath();
-    for (let i = 0; i <= 180; i++) {
-      const a = i / 180 * Math.PI * 2;
-      const d = Math.sin(a * 6 + t * 2) * Math.sin(a * 3 - t * 1.4) * en * R * 0.2 + Math.sin(a * 17 + t * 4) * en * R * 0.04;
-      const rr = R * 1.08 + d;
-      i ? cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : cx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
-    }
-    cx.strokeStyle = rgba(BLUE, 0.85); cx.lineWidth = 1.5; cx.shadowBlur = 16; cx.stroke(); cx.shadowBlur = 0;
     cx.restore();
   }
 
