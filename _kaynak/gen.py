@@ -49,8 +49,7 @@ def header(active):
         {a('iletisim.html', 'İletişim', 'iletisim')}
       </ul>
       <div class="top-actions">
-        <a class="btn btn-ghost btn-sm" href="{WA}" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn btn-primary btn-sm" href="demo.html">Ücretsiz demo</a>
+        <a class="btn btn-primary btn-sm" href="iletisim.html">İletişim</a>
       </div>
       <button class="menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">☰</button>
     </div>
