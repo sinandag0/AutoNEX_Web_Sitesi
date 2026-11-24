@@ -14,8 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css?v=20261118b">
+  <link rel="stylesheet" href="hub.css?v=20261124a">
 </head>
-<body>
+<body class="theme-dark">
   <header class="topbar">
     <div class="wrap">
       <a href="index.html" class="logo" aria-label="AutoNEX ana sayfa"><img src="assets/logo-icon.svg" alt="" width="34" height="34"><span>Auto<b>NEX</b></span></a>
@@ -64,10 +65,14 @@
       </div>
     </section>
 
-    <section class="sec soft">
+    <section class="sec hub-sec">
       <div class="wrap">
         <div class="head"><span class="eyebrow">Nasıl kurulur?</span><h2>Dört adımda çalışmaya başlar</h2><p>Müşterilere açılmadan önce siz deneyip onaylarsınız.</p></div>
-        <div class="steps"><div class="step"><em>1. ADIM</em><h3>Bilgileriniz</h3><p>Fiyat listesi, sık sorular ve kurallarınızı alırız.</p></div><div class="step"><em>2. ADIM</em><h3>Kurulum</h3><p>Asistanı hesabınıza Meta’nın resmi izin ekranından bağlarız.</p></div><div class="step"><em>3. ADIM</em><h3>Deneme</h3><p>Siz deneyip onaylayınca müşterilere açarız.</p></div><div class="step"><em>4. ADIM</em><h3>Takip</h3><p>Cevapları düzenli kontrol eder, bilgileri güncel tutarız.</p></div></div>
+        <div class="hub hub-4" data-hub>
+          <svg class="hub-lines" aria-hidden="true" focusable="false"></svg>
+          <div class="hub-center"><div class="hub-core" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="core-in"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></b><small>Mesaj Asistanları</small></span></div></div>
+          <div class="hub-node n1"><div class="hub-card static"><span class="hub-num">1</span><span class="hub-tx"><b>Bilgileriniz</b><small>Fiyat listesi, sık sorular ve kurallarınızı alırız.</small></span></div></div><div class="hub-node n2"><div class="hub-card static"><span class="hub-num">2</span><span class="hub-tx"><b>Kurulum</b><small>Asistanı hesabınıza Meta’nın resmi izin ekranından bağlarız.</small></span></div></div><div class="hub-node n3"><div class="hub-card static"><span class="hub-num">3</span><span class="hub-tx"><b>Deneme</b><small>Siz deneyip onaylayınca müşterilere açarız.</small></span></div></div><div class="hub-node n4"><div class="hub-card static"><span class="hub-num">4</span><span class="hub-tx"><b>Takip</b><small>Cevapları düzenli kontrol eder, bilgileri güncel tutarız.</small></span></div></div>
+        </div>
       </div>
     </section>
 
@@ -130,5 +135,6 @@
   </footer>
 
   <script src="site.js"></script>
+  <script src="hub.js?v=20261124a" defer></script>
 </body>
 </html>

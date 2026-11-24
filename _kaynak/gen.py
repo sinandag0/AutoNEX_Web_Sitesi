@@ -9,6 +9,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from veri import SERVICES, SECTORS  # noqa: E402
+from hub import DARK_PAGES, HUB_SERVICES, hub_home, hub_service, dark  # noqa: E402
 
 OUT = sys.argv[1]
 WA = 'https://wa.me/905418750288?text=Merhaba%20AutoNEX%2C%20i%C5%9Fletmem%20i%C3%A7in%20%C3%BCcretsiz%20demo%20istiyorum.'
@@ -190,6 +191,13 @@ def service_page(s):
     faqs = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in s['faqs'])
     others = ''.join(f'<a class="chip" href="{svc_url(o["slug"])}">{o["icon"]} {o["title"]}</a>' for o in SERVICES if o['slug'] != s['slug'])
     visual = MOCKS.get(s['mock']) if s['mock'] else ''
+    steps_block = hub_service(s) if s['slug'] in HUB_SERVICES else f'''    <section class="sec soft">
+      <div class="wrap">
+        <div class="head"><span class="eyebrow">Nasıl kurulur?</span><h2>Dört adımda çalışmaya başlar</h2><p>Müşterilere açılmadan önce siz deneyip onaylarsınız.</p></div>
+        <div class="steps">{steps}</div>
+      </div>
+    </section>
+'''
     hero_grid = f'''<div class="svc-hero">
           <div>
             <div class="crumbs"><a href="index.html">Ana Sayfa</a> / <a href="cozumler.html">Hizmetler</a> / {s["title"]}</div>
@@ -221,13 +229,7 @@ def service_page(s):
       </div>
     </section>
 
-    <section class="sec soft">
-      <div class="wrap">
-        <div class="head"><span class="eyebrow">Nasıl kurulur?</span><h2>Dört adımda çalışmaya başlar</h2><p>Müşterilere açılmadan önce siz deneyip onaylarsınız.</p></div>
-        <div class="steps">{steps}</div>
-      </div>
-    </section>
-
+{steps_block}
     <section class="sec">
       <div class="wrap grid2 align-start">
         <div>
@@ -330,6 +332,7 @@ def hero_bg(name):
 def write(name, content):
     b = hero_bg(name)
     if b: content = content.replace('<section class="page-hero', f'<section class="page-hero bg-{b}', 1)
+    if name in DARK_PAGES: content = dark(content)
     open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n').write(content)
 
 LINKMAP = {'cozumler.html#mesaj': svc_url('mesaj-asistani'), 'cozumler.html#icerik': svc_url('video-icerik'), 'cozumler.html#yayin': svc_url('sosyal-medya-yayini'),
@@ -346,7 +349,7 @@ for fn in sorted(os.listdir(os.path.join(HERE, 'pages'))):
     raw = open(os.path.join(HERE, 'pages', fn), encoding='utf-8').read()
     m = re.match(r'<!--meta (.*?)-->\n', raw, re.S)
     title, desc, active, scripts = [x.strip() for x in m.group(1).split('||')]
-    body = raw[m.end():].replace('{{WA}}', WA).replace('{{SERVICE_CARDS}}', ''.join(card(s) for s in SERVICES))
+    body = raw[m.end():].replace('{{WA}}', WA).replace('{{SERVICE_CARDS}}', ''.join(card(s) for s in SERVICES)).replace('{{HUB}}', hub_home())
     for k, v in LINKMAP.items(): body = body.replace(k, v)
     write(fn, page(title, desc, active, scripts, body)); n += 1
 for s in SERVICES: write(svc_url(s['slug']), service_page(s)); n += 1

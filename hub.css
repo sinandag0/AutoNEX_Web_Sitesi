@@ -1,0 +1,214 @@
+/* AutoNEX 3D hub prototipi (dal: tasarim-3d-hub, Kasım 2026)
+   Sadece body.theme-dark olan sayfalarda yüklenir (ana sayfa + mesaj asistanı).
+   Ağır kütüphane yok: saf CSS + SVG, davranış hub.js içinde. */
+
+/* ---------- Koyu tema değişkenleri ---------- */
+body.theme-dark {
+  --ink: #F1F4FF;
+  --text: #C3CCE6;
+  --muted: #9EA9C9;
+  --line: rgba(150, 170, 255, 0.16);
+  --bg: #060A1F;
+  --soft: #0A1029;
+  --soft-2: rgba(120, 150, 255, 0.14);
+  --blue: #8AA9FF;
+  --violet: #B79BFF;
+  --surface: #0C1433;
+  --surface-2: #111B44;
+  --neon: #6FC3FF;
+  --neon-2: #9B6BFF;
+  --grad-neon: linear-gradient(135deg, #34E0F5 0%, #5B8CFF 50%, #9B5BFF 100%);
+  background: var(--bg);
+  color: var(--text);
+}
+.theme-dark a { color: var(--blue); }
+.theme-dark .eyebrow { color: #8FB3FF; }
+.theme-dark :focus-visible { outline: 2px solid #7FD4FF; outline-offset: 3px; }
+
+/* Üst menü */
+.theme-dark .topbar { background: rgba(6, 10, 31, 0.8); }
+.theme-dark .topbar.scrolled { border-bottom-color: var(--line); }
+.theme-dark .logo { color: var(--ink); }
+.theme-dark .nav > li > a, .theme-dark .nav > li > button { color: var(--ink); }
+.theme-dark .nav > li > a:hover, .theme-dark .nav > li > button:hover, .theme-dark .nav > li.open > button { background: rgba(255, 255, 255, 0.07); }
+.theme-dark .dropdown { background: #0E1638; border-color: var(--line); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.8); }
+.theme-dark .dropdown a:hover { background: rgba(255, 255, 255, 0.06); }
+.theme-dark .menu-btn { background: transparent; color: var(--ink); border-color: var(--line); }
+@media (max-width: 1080px) { .theme-dark .topbar.menu-open .nav { background: #0A1030; border-bottom-color: var(--line); } }
+
+/* Butonlar */
+.theme-dark .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #EEF2FF; border-color: rgba(255, 255, 255, 0.22); }
+.theme-dark .btn-ghost:hover { border-color: rgba(140, 190, 255, 0.6); }
+.theme-dark .btn-primary { box-shadow: 0 10px 30px -10px rgba(90, 120, 255, 0.9); }
+
+/* Genel yüzeyler */
+.theme-dark .sec.soft { background: var(--soft); }
+.theme-dark .chip { background: rgba(255, 255, 255, 0.05); color: var(--ink); border-color: var(--line); }
+.theme-dark .chip:hover { border-color: rgba(140, 190, 255, 0.55); }
+.theme-dark .pill { background: rgba(255, 255, 255, 0.06); border-color: var(--line); box-shadow: none; color: var(--text); }
+.theme-dark .rotator { background: var(--grad-neon); -webkit-background-clip: text; background-clip: text; }
+.theme-dark .stats { background: var(--surface); border-color: var(--line); box-shadow: none; }
+.theme-dark .stat { border-color: var(--line); }
+.theme-dark .stat b.g { background: var(--grad-neon); -webkit-background-clip: text; background-clip: text; }
+.theme-dark .tabs button { background: rgba(255, 255, 255, 0.05); color: var(--text); border-color: var(--line); }
+.theme-dark .tabs button.on { background: var(--grad); color: #fff; }
+.theme-dark .mock, .theme-dark .feat, .theme-dark .faq details, .theme-dark .box { background: var(--surface); border-color: var(--line); box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.9); }
+.theme-dark .msg.in { background: var(--surface-2); color: var(--ink); }
+.theme-dark .msg.sys { background: rgba(255, 190, 80, 0.13); color: #FFD58A; }
+.theme-dark .tag { background: rgba(31, 175, 85, 0.16); color: #7BE3A3; }
+.theme-dark .tag.v { background: rgba(150, 110, 255, 0.18); color: #CDB9FF; }
+.theme-dark .tag.b { background: rgba(90, 130, 255, 0.2); color: #B3C6FF; }
+.theme-dark .ok { color: #7BE3A3; }
+.theme-dark .checks li::before { background-color: rgba(31, 175, 85, 0.2); }
+.theme-dark .cta { border: 1px solid rgba(140, 170, 255, 0.25); box-shadow: 0 0 60px -20px rgba(90, 120, 255, 0.55); }
+.theme-dark .foot { background: #050817; border-top-color: var(--line); }
+.theme-dark .foot ul a:hover { color: #fff; }
+.theme-dark .card-ic { background: rgba(120, 150, 255, 0.14); }
+
+/* Telefonlar: ekran içi açık renk kalır (gerçek telefon görünümü) */
+.theme-dark .phone { --ink: #0E1530; --muted: #5D6785; border-color: #2E3A70; box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.95), 0 0 40px -10px rgba(80, 120, 255, 0.35); }
+.theme-dark .sector-tag { background: rgba(255, 255, 255, 0.06); border-color: var(--line); color: var(--ink); }
+.theme-dark .example-tag { background: rgba(90, 130, 255, 0.2); color: #B3C6FF; }
+.theme-dark .phones-sec { padding-top: 4rem; }
+
+/* Hero: koyu lacivert, neon parıltı, ince ızgara */
+.theme-dark .hero {
+  background:
+    radial-gradient(50% 40% at 50% 0%, rgba(70, 110, 255, 0.35) 0%, rgba(70, 110, 255, 0) 70%),
+    radial-gradient(35% 30% at 85% 15%, rgba(150, 90, 255, 0.25) 0%, rgba(150, 90, 255, 0) 70%),
+    radial-gradient(35% 30% at 10% 60%, rgba(40, 200, 240, 0.14) 0%, rgba(40, 200, 240, 0) 70%),
+    radial-gradient(rgba(140, 170, 255, 0.10) 1px, transparent 1px) 0 0 / 26px 26px,
+    var(--bg);
+  padding-bottom: 3rem;
+}
+.theme-dark .hero h1 { color: #fff; }
+.theme-dark .hero p.lead { color: var(--text); }
+
+/* Hizmet sayfası hero'su */
+.theme-dark .page-hero .mock { background: rgba(12, 20, 51, 0.92); }
+
+/* ---------- HUB ---------- */
+.hub-wrap { margin-top: 3.5rem; }
+.hub-title { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; color: #fff; }
+.hub-label { color: var(--muted); margin-top: 0.5rem; font-size: 0.98rem; }
+
+.hub { position: relative; display: grid; align-items: center; margin: 2.2rem auto 0; max-width: 1120px; text-align: left; }
+.hub-8 {
+  grid-template-columns: 1fr minmax(250px, 1fr) 1fr;
+  grid-template-areas: "n1 n2 n3" "n4 c n5" "n6 n7 n8";
+  gap: 38px 64px;
+}
+.hub-4 {
+  grid-template-columns: 1fr 300px 1fr;
+  grid-template-areas: "n1 c n2" "n3 c n4";
+  gap: 48px 90px;
+  max-width: 1000px;
+}
+.hub .n1 { grid-area: n1; } .hub .n2 { grid-area: n2; } .hub .n3 { grid-area: n3; } .hub .n4 { grid-area: n4; }
+.hub .n5 { grid-area: n5; } .hub .n6 { grid-area: n6; } .hub .n7 { grid-area: n7; } .hub .n8 { grid-area: n8; }
+.hub-center { grid-area: c; display: grid; place-items: center; position: relative; z-index: 1; }
+
+/* Bağlantı çizgileri (hub.js çizer) */
+.hub-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.hub-lines .base { fill: none; stroke: rgba(110, 160, 255, 0.38); stroke-width: 1.4; }
+.hub-lines .glow { fill: none; stroke: rgba(110, 190, 255, 0.22); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 5 95; stroke-dashoffset: 100; }
+.hub-lines .flow { fill: none; stroke: #BDF0FF; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 3 97; stroke-dashoffset: 100; }
+.hub-lines marker path { fill: rgba(140, 200, 255, 0.85); }
+@media (prefers-reduced-motion: no-preference) {
+  .hub-lines .flow, .hub-lines .glow { animation: hubFlow 3.4s linear infinite; animation-delay: var(--d, 0s); }
+}
+@keyframes hubFlow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* Çekirdek */
+.hub-core { position: relative; width: 270px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
+.hub-4 .hub-core { width: 240px; }
+.hub-core::before { content: ""; position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(closest-side, rgba(80, 130, 255, 0.45), rgba(140, 80, 255, 0.18) 55%, transparent 75%); }
+.hub-core .ring { position: absolute; border-radius: 50%; }
+.hub-core .r1 { inset: 0; background: conic-gradient(from 0deg, transparent 0 8%, #3FE0F5 22%, #5B8CFF 38%, #A060FF 52%, transparent 66%, transparent 78%, #5B8CFF 92%, transparent); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
+.hub-core .r2 { inset: 16px; border: 2px dashed rgba(120, 190, 255, 0.45); }
+.hub-core .r3 { inset: 32px; border: 1px solid rgba(170, 130, 255, 0.55); box-shadow: 0 0 24px rgba(120, 100, 255, 0.45), inset 0 0 24px rgba(80, 160, 255, 0.35); }
+.core-in { position: absolute; inset: 46px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; padding: 0.8rem;
+  background: radial-gradient(circle at 50% 35%, #2A3FA8 0%, #142066 45%, #0A1038 100%);
+  box-shadow: 0 0 46px rgba(70, 130, 255, 0.6), inset 0 0 30px rgba(140, 180, 255, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.15); }
+.core-in b { font-family: var(--font-logo); font-size: 2rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; line-height: 1; }
+.core-in b em { font-style: normal; background: linear-gradient(135deg, #5CEBFF, #9DB8FF 50%, #C59BFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.core-in b svg { width: 46px; height: 46px; color: #A9DCFF; filter: drop-shadow(0 0 8px rgba(110, 190, 255, 0.8)); }
+.core-in small { font-size: 0.74rem; font-weight: 700; color: #D3DEFF; line-height: 1.3; max-width: 9rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .hub-core .r1 { animation: hubSpin 7s linear infinite; }
+  .hub-core .r2 { animation: hubSpin 26s linear infinite reverse; }
+  .hub-core::before { animation: hubPulse 4s ease-in-out infinite; }
+}
+@keyframes hubSpin { to { transform: rotate(360deg); } }
+@keyframes hubPulse { 0%, 100% { opacity: 0.7; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
+
+/* Kutular: kabarık, 3D */
+.hub-node { position: relative; z-index: 1; perspective: 900px; }
+.hub-card {
+  --rx: 0deg; --ry: 0deg; --tz: 0px; --mx: 50%; --my: 0%;
+  position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 18px 18px 16px; border-radius: 18px;
+  text-decoration: none; color: var(--text); min-height: 104px;
+  background: linear-gradient(165deg, rgba(36, 54, 130, 0.9) 0%, rgba(16, 24, 66, 0.95) 55%, rgba(10, 15, 44, 0.98) 100%);
+  border: 1px solid rgba(120, 155, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -10px 20px -10px rgba(0, 0, 0, 0.6), 0 18px 34px -16px rgba(0, 0, 0, 0.85), 0 0 22px -12px rgba(90, 140, 255, 0.55);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.hub-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.22s ease;
+  background: radial-gradient(240px circle at var(--mx) var(--my), rgba(140, 200, 255, 0.18), transparent 60%); }
+a.hub-card:hover, a.hub-card:focus-visible { --tz: 26px; border-color: rgba(140, 200, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 30px 50px -20px rgba(0, 0, 0, 0.95), 0 0 34px -6px rgba(90, 150, 255, 0.7); }
+a.hub-card:hover::after, a.hub-card:focus-visible::after { opacity: 1; }
+a.hub-card:active, a.hub-card.is-pressed { --tz: -12px; transition-duration: 0.09s; }
+a.hub-card.is-go { --tz: 70px; border-color: #BDF0FF; box-shadow: 0 0 60px -4px rgba(110, 190, 255, 0.95); transition-duration: 0.2s; }
+.hub-ic, .hub-num { flex: none; width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; color: #A9DCFF; transform: translateZ(22px);
+  background: radial-gradient(circle at 30% 25%, rgba(90, 160, 255, 0.45), rgba(40, 60, 160, 0.35) 60%, rgba(20, 30, 90, 0.5));
+  border: 1px solid rgba(140, 200, 255, 0.45); box-shadow: 0 0 18px -4px rgba(90, 170, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.hub-ic svg { width: 26px; height: 26px; filter: drop-shadow(0 0 4px rgba(120, 200, 255, 0.7)); }
+.hub-num { font-family: var(--font-logo); font-size: 1.35rem; font-weight: 800; color: #fff; }
+.hub-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; transform: translateZ(14px); }
+.hub-tx b { color: #fff; font-size: 1rem; line-height: 1.25; }
+.hub-tx small { color: #B9C4E3; font-size: 0.84rem; line-height: 1.4; }
+.hub-go { margin-left: auto; font-style: normal; font-weight: 800; color: #8FD3FF; transform: translateZ(18px); transition: transform 0.2s ease; }
+a.hub-card:hover .hub-go { transform: translateZ(18px) translateX(3px); }
+.hub-card.static { cursor: default; }
+
+/* Çekirdek dışında kalan hizmetler */
+.hub-extra { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 2.6rem; }
+.hub-mini { display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 16px; text-decoration: none; text-align: left; min-width: 280px;
+  background: rgba(14, 22, 60, 0.85); border: 1px solid rgba(120, 155, 255, 0.28); transition: border-color 0.2s ease, transform 0.2s ease; }
+.hub-mini .hub-ic { width: 42px; height: 42px; transform: none; }
+.hub-mini .hub-ic svg { width: 22px; height: 22px; }
+.hub-mini.all { min-width: 0; padding-left: 18px; }
+.hub-mini i { font-style: normal; font-weight: 800; color: #8FD3FF; margin-left: 6px; }
+.hub-mini:hover, .hub-mini:focus-visible { border-color: rgba(140, 200, 255, 0.75); transform: translateY(-2px); }
+
+/* Hizmet sayfası hub bölümü */
+.hub-sec { background: radial-gradient(45% 50% at 50% 55%, rgba(70, 110, 255, 0.18), transparent 70%), radial-gradient(rgba(140, 170, 255, 0.08) 1px, transparent 1px) 0 0 / 26px 26px, var(--soft); }
+.hub-4 .hub-card { min-height: 118px; }
+
+/* ---------- Mobil: dikey ızgara, çizgi yok, tilt yok ---------- */
+@media (max-width: 960px) {
+  .hub-8, .hub-4 { grid-template-columns: 1fr 1fr; grid-template-areas: none; gap: 14px; }
+  .hub .hub-node { grid-area: auto; }
+  .hub-center { grid-area: auto; grid-column: 1 / -1; margin-bottom: 0.6rem; }
+  .hub-lines { display: none; }
+  .hub-core, .hub-4 .hub-core { width: 200px; }
+  .core-in { inset: 34px; }
+  .core-in b { font-size: 1.55rem; }
+  .hub-core .r2 { inset: 12px; } .hub-core .r3 { inset: 24px; }
+  .hub-card { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .hub-8, .hub-4 { grid-template-columns: 1fr; }
+  .hub-card { padding: 14px; }
+  .hub-ic, .hub-num { width: 44px; height: 44px; }
+  .hub-mini { min-width: 0; width: 100%; }
+  .hub-wrap { margin-top: 2.6rem; }
+}
+@media (hover: none) { .hub-card { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hub-card, .hub-mini, .hub-card::after { transition: none; }
+  a.hub-card:hover, a.hub-card:focus-visible { --tz: 0px; }
+}
