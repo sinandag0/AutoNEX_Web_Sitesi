@@ -414,56 +414,56 @@ a.hub-card:hover .hub-go { transform: translateZ(18px) translateX(3px); }
 @media (max-width: 640px) { .theme-dark .doc { padding: 1.2rem 1rem; } }
 
 
-/* ---------- Ark reaktörü tarzı enerji çekirdeği (ana sayfa hub merkezi, 2026-11-24j) ----------
-   Genel "ark reaktörü" görünümü: kalın fırçalanmış metal dış halka, 10 bakır sargılı bobin, aralarında koyu ayraçlar,
-   bobinler arasından sızan mavi-beyaz ışık, ince iç halka, parlak yuvarlak çekirdek ve cam kapak yansıması.
-   Yazı çekirdeğin üstünde koyu yarı saydam cam diskte durur (okunurluk). Saf CSS. */
-.hub-core.reactor { --rx: clamp(300px, 28vw, 380px); width: var(--rx); font-size: var(--rx); perspective: 1200px; }
+/* ---------- Ark reaktörü (önden görünüm, ana sayfa hub merkezi, 2026-11-24k) ----------
+   Referans: dış çemberde 10 bakır sargılı bobin bloğu, aralarında beyaz-mavi ışık pencereleri; içte koyu metal halka
+   (oval delikler), 3 kollu braket, gümüş halkalar ve delikli çekirdek. Yazı koyu cam diskte. Saf CSS, tamamen dekoratif.
+   Ölçü birimi em: font-size = reaktör çapı, yani 1em = çap. */
+.hub-core.reactor { --rx: clamp(300px, 30vw, 400px); width: var(--rx); font-size: var(--rx); }
 @media (min-width: 961px) { .hub-8 { grid-template-columns: 1fr minmax(300px, 1fr) 1fr; } }
-.hub-core.reactor::before { inset: -28%; background: radial-gradient(closest-side, rgba(70, 165, 255, 0.62), rgba(60, 120, 255, 0.28) 55%, rgba(120, 90, 255, 0.1) 70%, transparent 80%); }
-.rx-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(6deg) rotateY(-5deg); }
-.rx-tilt > span, .rx-tilt > i { position: absolute; border-radius: 50%; display: block; }
-.rx-rim, .rx-mid {
+.hub-core.reactor::before { inset: -26%; background: radial-gradient(closest-side, rgba(80, 175, 255, 0.7), rgba(60, 130, 255, 0.3) 52%, rgba(110, 90, 255, 0.1) 68%, transparent 80%); }
+.rx-flat { position: absolute; inset: 0; }
+.rx-flat > span, .rx-flat > i { position: absolute; display: block; }
+.rx-flat > span { border-radius: 50%; }
+.rx-rim { inset: 0; background: radial-gradient(circle at 50% 50%, #0b1230 0 92%, #2c3550 96%, #0a0f26 100%); box-shadow: 0 0 0.09em 0.012em rgba(100, 190, 255, 0.75), 0 0.03em 0.05em rgba(0, 0, 0, 0.8), inset 0 0 0 0.004em rgba(190, 210, 255, 0.55); }
+/* Bobinler arası ışık pencereleri */
+.rx-light { inset: 0.012em; background: radial-gradient(closest-side, transparent 0 66%, #5cc4ff 70%, #ffffff 77%, #ffffff 90%, #7fd2ff 96%, transparent 100%); }
+.rx-wire { inset: 0.045em; border: 0.003em solid rgba(214, 196, 120, 0.7); }
+/* Bakır bobin blokları: sargı çizgileri bloğun uzun ekseni boyunca, kenarlarda koyu, köşelerde gümüş kıskaç */
+.rx-flat > i.b { left: 50%; top: 50%; width: 0.18em; height: 0.13em; margin: -0.065em 0 0 -0.09em; border-radius: 0.014em;
+  transform: rotate(var(--a)) translateY(-0.4em);
   background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.55), transparent 38%),
-    conic-gradient(from 25deg, #5b6586, #dfe5f6, #7d88ab, #f4f7ff, #6b7598, #bcc6e2, #59638a 50%, #d3daf0 62%, #6c769d 78%, #eaeffc 90%, #5b6586);
-}
-.rx-rim { inset: 0; box-shadow: 0 0 60px 6px rgba(70, 160, 255, 0.55), 0 24px 36px -12px rgba(0, 0, 0, 0.9), inset 0 3px 4px rgba(255, 255, 255, 0.7), inset 0 -4px 8px rgba(0, 0, 0, 0.65); }
-.rx-trough { inset: 6.5%; background: #050a24; box-shadow: inset 0 10px 18px #000, inset 0 -2px 5px rgba(120, 180, 255, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.75), 0 1px 1px rgba(255, 255, 255, 0.4); }
-.rx-energy { inset: 8%; filter: blur(0.6px);
-  background: radial-gradient(closest-side, transparent 0 60%, #3aa6ff 66%, #ffffff 74%, #a8e4ff 82%, #3a7aff 90%, transparent 96%); }
-/* Bakır bobinler: 10 parça, ince tel sargısı çizgileri */
-.rx-coils { inset: 8%; transform: translateZ(8px);
-  -webkit-mask: radial-gradient(closest-side, transparent 63.5%, #000 64.5%, #000 85.5%, transparent 86.5%); mask: radial-gradient(closest-side, transparent 63.5%, #000 64.5%, #000 85.5%, transparent 86.5%);
-  filter: drop-shadow(0 0 0.01em rgba(140, 220, 255, 0.95)) drop-shadow(0 0.014em 0.012em rgba(0, 0, 0, 0.85)); }
-.rx-coils::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background:
-    radial-gradient(closest-side, rgba(0, 0, 0, 0.3) 64%, rgba(255, 235, 205, 0.42) 71%, transparent 77%, rgba(0, 0, 0, 0.38) 86%),
-    repeating-conic-gradient(from 1deg, #ffc27a 0deg 0.9deg, #c2641f 0.9deg 1.7deg, #f0a057 1.7deg 2.2deg, #8a4414 2.2deg 2.7deg);
-  -webkit-mask: repeating-conic-gradient(from 5deg, #000 0deg 28deg, transparent 28deg 36deg); mask: repeating-conic-gradient(from 5deg, #000 0deg 28deg, transparent 28deg 36deg); }
-/* Koyu metal ayraçlar */
-.rx-seps { inset: 8%; transform: translateZ(10px);
-  -webkit-mask: radial-gradient(closest-side, transparent 62.5%, #000 63.5%, #000 86.5%, transparent 87.5%); mask: radial-gradient(closest-side, transparent 62.5%, #000 63.5%, #000 86.5%, transparent 87.5%);
-  background: repeating-conic-gradient(from 33deg, #2b3254 0deg, #a3acce 1deg, #4a5378 2.2deg, #1e2442 3.4deg, transparent 3.4deg 36deg);
-  filter: drop-shadow(0 0.01em 0.01em rgba(0, 0, 0, 0.8)); }
-.rx-mid { inset: 19%; transform: translateZ(14px); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75), 0 10px 18px -4px rgba(0, 0, 0, 0.9), 0 0 26px rgba(110, 195, 255, 0.6), inset 0 2px 2px rgba(255, 255, 255, 0.6); }
-.rx-bed { inset: 22.2%; transform: translateZ(14px); background: #040820; box-shadow: inset 0 0.02em 0.04em #000, 0 0 0 1px rgba(0, 0, 0, 0.8); }
-/* Parlak çekirdek: ortası beyaza yakın, dışa doğru camgöbeği ve mavi */
-.rx-core { inset: 23.4%; transform: translateZ(16px);
-  background: radial-gradient(circle, #ffffff 0, #ffffff 35%, #eafcff 58%, #9ae8ff 76%, #3fb0ff 92%, #2a74f0 100%);
-  box-shadow: 0 0 0.06em 0.012em rgba(120, 215, 255, 0.95), inset 0 0 0.05em rgba(0, 40, 160, 0.7); }
-/* Yazı için koyu cam disk: kenara doğru saydamlaşır, çekirdek ışığı halka olarak görünür */
-.rx-glass { inset: 25.2%; transform: translateZ(22px);
-  background: radial-gradient(circle at 50% 50%, rgba(5, 9, 36, 0.96) 0 66%, rgba(8, 18, 70, 0.62) 88%, rgba(40, 110, 220, 0.18) 100%);
-  box-shadow: inset 0 0.012em 0.03em rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(140, 215, 255, 0.5); }
-.rx-glass::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(ellipse 60% 38% at 36% 22%, rgba(255, 255, 255, 0.34), transparent 70%); }
-.rx-tilt > i { width: 3.4%; height: 3.4%; left: 48.3%; top: 48.3%; border-radius: 50%;
-  transform: rotate(var(--a)) translateY(-46.6em) translateZ(4px); font-size: 0.01em;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #8d97ba 45%, #2a3052); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.8); }
-.rx-tilt > i.s { transform: rotate(var(--a)) translateY(-28.4em) translateZ(18px); width: 2.6%; height: 2.6%; left: 48.7%; top: 48.7%; }
-.rx-tilt > .rx-in { inset: 25.2%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.012em; transform: translateZ(30px); }
-.rx-in b { font-family: var(--font-logo); font-size: 0.108em; line-height: 1; font-weight: 800; color: #fff; letter-spacing: -0.01em; filter: drop-shadow(0 0.008em 0.016em rgba(0, 0, 0, 0.95)); }
+    linear-gradient(#f2f5fb, #8e98b2) 0 14% / 7% 14% no-repeat,
+    linear-gradient(#f2f5fb, #8e98b2) 100% 14% / 7% 14% no-repeat,
+    linear-gradient(#f2f5fb, #8e98b2) 0 86% / 7% 14% no-repeat,
+    linear-gradient(#f2f5fb, #8e98b2) 100% 86% / 7% 14% no-repeat,
+    linear-gradient(90deg, rgba(25, 8, 0, 0.85), transparent 18%, transparent 82%, rgba(25, 8, 0, 0.85)),
+    linear-gradient(180deg, rgba(255, 220, 170, 0.32), transparent 24%, transparent 74%, rgba(20, 6, 0, 0.55)),
+    repeating-linear-gradient(90deg, #e8a068 0 1.1px, #9a4716 1.1px 2.3px, #c97a3c 2.3px 3.2px, #5e280c 3.2px 4px);
+  box-shadow: 0 0.006em 0.012em rgba(0, 0, 0, 0.9), 0 0 0 0.004em rgba(20, 8, 0, 0.9); }
+/* Koyu metal halka ve oval delikler */
+.rx-plate { inset: 0.15em; background: radial-gradient(circle at 34% 24%, #4a5166 0, #262b3a 38%, #12151f 80%, #07090f 100%);
+  box-shadow: 0 0 0 0.004em #000, 0 0.01em 0.03em rgba(0, 0, 0, 0.9), inset 0 0.004em 0.006em rgba(255, 255, 255, 0.35); }
+.rx-flat > i.h { left: 50%; top: 50%; width: 0.024em; height: 0.052em; margin: -0.026em 0 0 -0.012em; border-radius: 0.014em;
+  transform: rotate(var(--a)) translateY(-0.31em);
+  background: linear-gradient(180deg, #d8f4ff, #4fb4ff 60%, #2468e0); box-shadow: 0 0 0.016em rgba(110, 200, 255, 0.95), inset 0 0 0 0.003em rgba(0, 0, 0, 0.6); }
+.rx-bed { inset: 0.235em; background: radial-gradient(circle, #1b4fb0 0, #0b2370 55%, #06103c 100%); box-shadow: inset 0 0.012em 0.03em #000, 0 0 0 0.004em rgba(0, 0, 0, 0.8), 0 0 0.02em rgba(120, 190, 255, 0.6); }
+/* Gümüş eş merkezli halkalar ve delikli çekirdek */
+.rx-sil { border: 0.011em solid transparent; background: linear-gradient(145deg, #ffffff, #8c97b4 45%, #e9eefc 70%, #6c7694) border-box; -webkit-mask: linear-gradient(#000, #000) padding-box, linear-gradient(#000, #000); -webkit-mask-composite: xor; mask-composite: exclude; filter: drop-shadow(0 0 0.008em rgba(150, 215, 255, 0.9)); }
+.rx-sil.s1 { inset: 0.215em; } .rx-sil.s2 { inset: 0.255em; } .rx-sil.s3 { inset: 0.29em; }
+.rx-core { inset: 0.33em; background: radial-gradient(circle, #05102a 24%, transparent 27%) 0 0 / 0.014em 0.014em, radial-gradient(circle, #eaf8ff 0, #8fd8ff 60%, #3f90f0 100%); box-shadow: 0 0 0.04em rgba(120, 210, 255, 0.95); }
+/* 3 kollu braket (120 derece) */
+.rx-flat > i.a { left: 50%; top: calc(50% - 0.285em); width: 0.044em; height: 0.285em; margin-left: -0.022em; transform-origin: 50% 100%; transform: rotate(var(--a));
+  background: linear-gradient(90deg, #12151f, #4a5166 45%, #1a1e2b); box-shadow: 0 0 0 0.003em #000; }
+.rx-flat > i.a::before { content: ""; position: absolute; left: 50%; top: -0.01em; width: 0.08em; height: 0.07em; margin-left: -0.04em; border-radius: 0.012em;
+  background: linear-gradient(160deg, #596078, #20242f); box-shadow: 0 0 0 0.003em #000, inset 0 0.003em 0.004em rgba(255, 255, 255, 0.4); }
+.rx-flat > i.a::after { content: ""; position: absolute; left: 50%; top: 0.008em; width: 0.022em; height: 0.022em; margin-left: -0.011em; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #8d97ba 50%, #2a3052); box-shadow: 0 0 0 0.002em #000; transform: rotate(calc(-1 * var(--a))); }
+/* Yazı: koyu yarı saydam cam disk */
+.rx-glass { inset: 0.265em; background: radial-gradient(circle, rgba(3, 7, 28, 0.9) 0 62%, rgba(5, 12, 50, 0.6) 90%, rgba(30, 90, 200, 0.25) 100%);
+  box-shadow: inset 0 0.01em 0.03em rgba(255, 255, 255, 0.35), 0 0 0 0.004em rgba(150, 215, 255, 0.6); }
+.rx-glass::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse 58% 34% at 36% 20%, rgba(255, 255, 255, 0.3), transparent 70%); }
+.rx-flat > .rx-in { inset: 0.265em; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.012em; }
+.rx-in b { font-family: var(--font-logo); font-size: 0.103em; line-height: 1; font-weight: 800; color: #fff; letter-spacing: -0.01em; filter: drop-shadow(0 0.008em 0.016em rgba(0, 0, 0, 0.95)); }
 .rx-in b em { font-style: normal; background: linear-gradient(135deg, #6FEBFF, #A5BCFF 55%, #C9A3FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .rx-in small { font-size: 0.034em; font-weight: 700; color: #E8EEFF; line-height: 1.25; max-width: 7em; text-shadow: 0 1px 6px #000; }
 @media (max-width: 960px) {
@@ -473,6 +473,6 @@ a.hub-card:hover .hub-go { transform: translateZ(18px) translateX(3px); }
   .rx-in small { font-size: 0.042em; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rx-energy, .rx-core { animation: rxBreath 8s ease-in-out infinite; }
+  .rx-light, .rx-core { animation: rxBreath 8s ease-in-out infinite; }
 }
-@keyframes rxBreath { 0%, 100% { opacity: 0.88; } 50% { opacity: 1; } }
+@keyframes rxBreath { 0%, 100% { opacity: 0.86; } 50% { opacity: 1; } }
