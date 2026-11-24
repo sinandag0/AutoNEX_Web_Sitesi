@@ -6,7 +6,7 @@ Stil: hub.css, davranış: hub.js (sadece DARK_PAGES sayfalarında yüklenir).
 import os, re
 from veri import SERVICES, SECTORS
 
-HUB_V = '20261124f'
+HUB_V = '20261124g'
 DARK_PAGES = {'index.html', 'hizmet-mesaj-asistani.html'}
 HUB_SERVICES = {'mesaj-asistani'}
 
@@ -56,6 +56,36 @@ def hub_home():
           </div>
           <div class="hub-extra">{extra}<a class="hub-mini all" href="cozumler.html"><span class="hub-tx"><b>Tüm hizmetler</b><small>Hepsini tek sayfada görün</small></span><i aria-hidden="true">→</i></a></div>
         </div>'''
+
+
+# Ana sayfa hero hologramı (2026-11-24): dönen tel kafes küre, ışık halkaları, yörüngede yazısız
+# hizmet ikonları, tarama çizgisi ve projektör ışığı. Tamamen dekoratif (aria-hidden), saf CSS 3D.
+HOLO_ICONS = ['mesaj-asistani', 'sosyal-medya-yayini', 'video-icerik', 'reklam', 'cagri-merkezi', 'crm']
+
+
+def holo_home():
+    n = len(HOLO_ICONS)
+    orbit = ''.join(
+        f'<span class="holo-sat" style="--a:{round(360 * i / n)}deg"><span class="holo-bill"><span class="holo-ic">{ICONS[k]}</span></span></span>'
+        for i, k in enumerate(HOLO_ICONS))
+    mer = ''.join(f'<i style="--r:{d}deg"></i>' for d in (0, 30, 60, 90, 120, 150))
+    lat = ''.join(f'<b style="--z:{z};--k:{round((1 - z * z) ** 0.5, 3)}"></b>' for z in (-0.7, -0.38, 0, 0.38, 0.7))
+    dots = ''.join(f'<i style="--x:{x}%;--d:{d}s"></i>' for x, d in ((22, 0), (38, 2.6), (55, 1.2), (70, 3.8), (84, 5.1), (46, 6.3)))
+    return f'''<div class="holo" aria-hidden="true">
+            <div class="holo-stage">
+              <div class="holo-beam"></div>
+              <div class="holo-base"><span></span><span></span></div>
+              <div class="holo-dust">{dots}</div>
+              <div class="holo-scene">
+                <div class="holo-ring hr1"></div>
+                <div class="holo-ring hr2"></div>
+                <div class="holo-ring hr3"></div>
+                <div class="holo-orbit">{orbit}</div>
+                <div class="holo-globe"><div class="holo-mer">{mer}{lat}</div></div>
+                <div class="holo-core"><span class="holo-scan"></span></div>
+              </div>
+            </div>
+          </div>'''
 
 
 def hub_service(s):

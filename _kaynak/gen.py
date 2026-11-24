@@ -9,7 +9,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from veri import SERVICES, SECTORS  # noqa: E402
-from hub import DARK_PAGES, HUB_SERVICES, hub_home, hub_service, dark  # noqa: E402
+from hub import DARK_PAGES, HUB_SERVICES, hub_home, holo_home, hub_service, dark  # noqa: E402
 
 OUT = sys.argv[1]
 WA = 'https://wa.me/905418750288?text=Merhaba%20AutoNEX%2C%20i%C5%9Fletmem%20i%C3%A7in%20%C3%BCcretsiz%20demo%20istiyorum.'
@@ -349,7 +349,7 @@ for fn in sorted(os.listdir(os.path.join(HERE, 'pages'))):
     raw = open(os.path.join(HERE, 'pages', fn), encoding='utf-8').read()
     m = re.match(r'<!--meta (.*?)-->\n', raw, re.S)
     title, desc, active, scripts = [x.strip() for x in m.group(1).split('||')]
-    body = raw[m.end():].replace('{{WA}}', WA).replace('{{SERVICE_CARDS}}', ''.join(card(s) for s in SERVICES)).replace('{{HUB}}', hub_home())
+    body = raw[m.end():].replace('{{WA}}', WA).replace('{{SERVICE_CARDS}}', ''.join(card(s) for s in SERVICES)).replace('{{HUB}}', hub_home()).replace('{{HOLO}}', holo_home())
     for k, v in LINKMAP.items(): body = body.replace(k, v)
     write(fn, page(title, desc, active, scripts, body)); n += 1
 for s in SERVICES: write(svc_url(s['slug']), service_page(s)); n += 1
