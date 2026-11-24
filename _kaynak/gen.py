@@ -332,7 +332,7 @@ def hero_bg(name):
 def write(name, content):
     b = hero_bg(name)
     if b: content = content.replace('<section class="page-hero', f'<section class="page-hero bg-{b}', 1)
-    if name in DARK_PAGES: content = dark(content)
+    if name in DARK_PAGES: content = dark(content, name)
     open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n').write(content)
 
 LINKMAP = {'cozumler.html#mesaj': svc_url('mesaj-asistani'), 'cozumler.html#icerik': svc_url('video-icerik'), 'cozumler.html#yayin': svc_url('sosyal-medya-yayini'),

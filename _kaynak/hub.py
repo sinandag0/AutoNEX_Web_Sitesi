@@ -3,9 +3,10 @@ Ana sayfada ortada AutoNEX çekirdeği ve etrafında hizmet kutuları,
 hizmet sayfasında ortada hizmet ve etrafında dört kurulum adımı.
 Stil: hub.css, davranış: hub.js (sadece DARK_PAGES sayfalarında yüklenir).
 """
+import os, re
 from veri import SERVICES
 
-HUB_V = '20261124c'
+HUB_V = '20261124d'
 DARK_PAGES = {'index.html', 'hizmet-mesaj-asistani.html'}
 HUB_SERVICES = {'mesaj-asistani'}
 
@@ -75,12 +76,49 @@ def hub_service(s):
 '''
 
 
-def dark(content):
-    """Koyu tema sayfası: hub.css (site.css'ten sonra), body sınıfı ve hub.js eklenir."""
-    content = content.replace('rel="stylesheet" href="site.css', 'rel="stylesheet" href="site.css', 1)
+# Bölüm arka plan görselleri (sinematik). Sıra = <main> içindeki <section> sırası.
+# None = o bölümde görsel yok. Görsel dosyası (assets/gorseller/<ad>.webp) yoksa
+# sayfa koyu degrade yedekle açılır, 404 oluşmaz. Promptlar: assets/gorseller/BOLUM_PROMPTLARI.md
+BOLUM_GORSEL = {
+    'index.html': ['bolum-anasayfa-01', 'bolum-anasayfa-02', 'bolum-anasayfa-03', 'bolum-anasayfa-04',
+                   'bolum-anasayfa-05', 'bolum-anasayfa-06', 'bolum-anasayfa-07', 'bolum-anasayfa-08'],
+    'hizmet-mesaj-asistani.html': ['bolum-mesaj-01', 'bolum-mesaj-02', 'bolum-mesaj-03', 'bolum-mesaj-04',
+                                   'bolum-mesaj-05', None],
+}
+_GORSEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'gorseller')
+
+
+def bolum_arka_plan(content, name):
+    """<main> içindeki her <section>'a bgsec sınıfı ve (dosya varsa) data-bg verir."""
+    liste = BOLUM_GORSEL.get(name)
+    if not liste: return content
+    bas = content.index('<main>'); son = content.index('</main>')
+    ana = content[bas:son]
+    sayac = [0]
+
+    def sar(m):
+        k = sayac[0]; sayac[0] += 1
+        ad = liste[k] if k < len(liste) else None
+        if not ad: return m.group(0)
+        tag = m.group(0)
+        if 'class="' in tag: tag = tag.replace('class="', 'class="bgsec ', 1)
+        else: tag = tag[:-1] + ' class="bgsec">'
+        yol = os.path.join(_GORSEL_DIR, ad + '.webp')
+        ek = f' data-bg-id="{ad}"'
+        if os.path.exists(yol):
+            ek += f' data-bg="{ad}.webp?v={os.path.getsize(yol)}"'
+            if k == 0: ek += ' data-bg-eager'
+        return tag[:-1] + ek + '>'
+    ana = re.sub(r'<section\b[^>]*>', sar, ana)
+    return content[:bas] + ana + content[son:]
+
+
+def dark(content, name=''):
+    """Koyu tema sayfası: hub.css (site.css'ten sonra), body sınıfı, hub.js ve bolum.js eklenir."""
+    content = bolum_arka_plan(content, name)
     i = content.index('href="site.css')
     j = content.index('>', i) + 1
     content = content[:j] + f'\n  <link rel="stylesheet" href="hub.css?v={HUB_V}">' + content[j:]
     content = content.replace('<body>', '<body class="theme-dark">', 1)
-    content = content.replace('<script src="site.js"></script>', f'<script src="site.js"></script>\n  <script src="hub.js?v={HUB_V}" defer></script>', 1)
+    content = content.replace('<script src="site.js"></script>', f'<script src="site.js"></script>\n  <script src="hub.js?v={HUB_V}" defer></script>\n  <script src="bolum.js?v={HUB_V}" defer></script>', 1)
     return content

@@ -73,13 +73,12 @@ body.theme-dark {
 .theme-dark .example-tag { background: rgba(90, 130, 255, 0.2); color: #B3C6FF; }
 .theme-dark .phones-sec { padding-top: 4rem; }
 
-/* Hero: koyu lacivert, neon parıltı, ince ızgara */
+/* Hero: koyu lacivert, neon parıltı */
 .theme-dark .hero {
   background:
     radial-gradient(50% 40% at 50% 0%, rgba(70, 110, 255, 0.35) 0%, rgba(70, 110, 255, 0) 70%),
     radial-gradient(35% 30% at 85% 15%, rgba(150, 90, 255, 0.25) 0%, rgba(150, 90, 255, 0) 70%),
     radial-gradient(35% 30% at 10% 60%, rgba(40, 200, 240, 0.14) 0%, rgba(40, 200, 240, 0) 70%),
-    radial-gradient(rgba(140, 170, 255, 0.10) 1px, transparent 1px) 0 0 / 26px 26px,
     var(--bg);
   padding-bottom: 3rem;
 }
@@ -188,7 +187,7 @@ a.hub-card:hover .hub-go { transform: translateZ(18px) translateX(3px); }
 .hub-mini:hover, .hub-mini:focus-visible { border-color: rgba(140, 200, 255, 0.75); transform: translateY(-2px); }
 
 /* Hizmet sayfası hub bölümü */
-.hub-sec { background: radial-gradient(45% 50% at 50% 55%, rgba(70, 110, 255, 0.18), transparent 70%), radial-gradient(rgba(140, 170, 255, 0.08) 1px, transparent 1px) 0 0 / 26px 26px, var(--soft); }
+.hub-sec { background: radial-gradient(45% 50% at 50% 55%, rgba(70, 110, 255, 0.18), transparent 70%), var(--soft); }
 .hub-4 .hub-card { min-height: 118px; }
 
 /* ---------- Mobil: dikey ızgara, çizgi yok, tilt yok ---------- */
@@ -215,3 +214,49 @@ a.hub-card:hover .hub-go { transform: translateZ(18px) translateX(3px); }
   .hub-card, .hub-mini, .hub-card::after { transition: none; }
   a.hub-card:hover, a.hub-card:focus-visible { --tz: 0px; }
 }
+
+
+/* ---------- Bölüm arka plan görselleri (sinematik, bolum.js yükler) ---------- */
+/* Noktalı desen kaldırıldı. Görsel yoksa koyu degrade yedek görünür. */
+.theme-dark .hub-block { padding: 1rem 0 5rem; text-align: center; }
+.theme-dark .bgsec {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  background:
+    radial-gradient(60% 55% at 78% 22%, rgba(120, 80, 255, 0.28) 0%, rgba(120, 80, 255, 0) 70%),
+    radial-gradient(55% 50% at 15% 80%, rgba(40, 150, 240, 0.20) 0%, rgba(40, 150, 240, 0) 70%),
+    linear-gradient(180deg, #060A1F 0%, #0A1236 55%, #070B22 100%);
+}
+.theme-dark .bgsec:nth-of-type(even) {
+  background:
+    radial-gradient(60% 55% at 18% 25%, rgba(40, 170, 245, 0.22) 0%, rgba(40, 170, 245, 0) 70%),
+    radial-gradient(55% 50% at 85% 85%, rgba(150, 80, 255, 0.26) 0%, rgba(150, 80, 255, 0) 70%),
+    linear-gradient(180deg, #070B22 0%, #0B1038 55%, #060A1F 100%);
+}
+/* Görsel katmanı: cover, yumuşakça belirir. */
+.theme-dark .bgsec::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: var(--bgimg, none) center / cover no-repeat;
+  opacity: 0; transition: opacity 0.9s ease;
+}
+.theme-dark .bgsec.bg-ready::before { opacity: 1; }
+/* Okunurluk katmanı: ortada en az %66 koyu, kenarlarda daha koyu. */
+.theme-dark .bgsec::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 10, 31, 0.86) 0%, rgba(6, 10, 31, 0.68) 28%, rgba(6, 10, 31, 0.68) 72%, rgba(6, 10, 31, 0.88) 100%);
+}
+/* Görselin üstünde metin biraz açık tutulur (kontrast WCAG AA) */
+.theme-dark .bgsec { --text: #D3DAF0; --muted: #B9C3E0; }
+.theme-dark .bgsec h1, .theme-dark .bgsec h2, .theme-dark .bgsec .hub-title { text-shadow: 0 2px 22px rgba(0, 0, 0, 0.65); }
+.theme-dark .bgsec.sec.soft, .theme-dark .bgsec.hero { background-color: transparent; }
+.theme-dark .hero.bgsec { padding-bottom: 3rem; }
+/* Masaüstü: sabit arka plan hissi (paralaks). Mobilde ve hareket azaltmada yok. */
+@media (min-width: 961px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .theme-dark .bgsec::before { background-attachment: fixed; }
+}
+@media (max-width: 960px) {
+  .theme-dark .bgsec { min-height: 72vh; min-height: 72svh; }
+  .theme-dark .hub-block { padding-bottom: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .theme-dark .bgsec::before { transition: none; } }
