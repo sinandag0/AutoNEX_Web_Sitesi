@@ -6,7 +6,7 @@ Stil: hub.css, davranış: hub.js (sadece DARK_PAGES sayfalarında yüklenir).
 import os, re
 from veri import SERVICES, SECTORS
 
-HUB_V = '20261124h'
+HUB_V = '20261124j'
 DARK_PAGES = {'index.html', 'hizmet-mesaj-asistani.html'}
 HUB_SERVICES = {'mesaj-asistani'}
 
@@ -36,6 +36,17 @@ def core(big, small):
             f'<span class="ring r3"></span><span class="core-in"><b>{big}</b><small>{small}</small></span></div>')
 
 
+def reactor(big, small):
+    """Ana sayfa hub merkezi: ark reaktoru tarzi enerji cekirdegi (saf CSS, dekoratif, aria-hidden)."""
+    riv = ''.join(f'<i style="--a:{36 * k + 18}deg"></i>' for k in range(10))
+    scr = ''.join(f'<i class="s" style="--a:{90 * k + 45}deg"></i>' for k in range(4))
+    return ('<div class="hub-core reactor" aria-hidden="true"><div class="rx-tilt">'
+            '<span class="rx-rim"></span><span class="rx-trough"></span><span class="rx-energy"></span>'
+            '<span class="rx-coils"></span><span class="rx-seps"></span>' + riv + '<span class="rx-mid"></span><span class="rx-bed"></span>'
+            '<span class="rx-core"></span><span class="rx-glass"></span>' + scr +
+            f'<span class="rx-in"><b>{big}</b><small>{small}</small></span></div></div>')
+
+
 def hub_home():
     nodes = ''.join(
         f'<div class="hub-node n{i + 1}"><a class="hub-card" href="{svc_url(k)}"><span class="hub-ic">{ICONS[k]}</span>'
@@ -51,7 +62,7 @@ def hub_home():
           <p class="hub-label">Bir hizmete tıklayın, detayına geçin.</p>
           <div class="hub hub-8" data-hub>
             <svg class="hub-lines" aria-hidden="true" focusable="false"></svg>
-            <div class="hub-center">{core('Auto<em>NEX</em>', 'Yapay zeka otomasyonları')}</div>
+            <div class="hub-center">{reactor('Auto<em>NEX</em>', 'Yapay zeka otomasyonları')}</div>
             {nodes}
           </div>
           <div class="hub-extra">{extra}<a class="hub-mini all" href="cozumler.html"><span class="hub-tx"><b>Tüm hizmetler</b><small>Hepsini tek sayfada görün</small></span><i aria-hidden="true">→</i></a></div>
