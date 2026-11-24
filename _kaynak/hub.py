@@ -4,9 +4,9 @@ hizmet sayfasında ortada hizmet ve etrafında dört kurulum adımı.
 Stil: hub.css, davranış: hub.js (sadece DARK_PAGES sayfalarında yüklenir).
 """
 import os, re
-from veri import SERVICES
+from veri import SERVICES, SECTORS
 
-HUB_V = '20261124d'
+HUB_V = '20261124e'
 DARK_PAGES = {'index.html', 'hizmet-mesaj-asistani.html'}
 HUB_SERVICES = {'mesaj-asistani'}
 
@@ -76,49 +76,56 @@ def hub_service(s):
 '''
 
 
-# Bölüm arka plan görselleri (sinematik). Sıra = <main> içindeki <section> sırası.
-# None = o bölümde görsel yok. Görsel dosyası (assets/gorseller/<ad>.webp) yoksa
-# sayfa koyu degrade yedekle açılır, 404 oluşmaz. Promptlar: assets/gorseller/BOLUM_PROMPTLARI.md
-BOLUM_GORSEL = {
-    'index.html': ['bolum-anasayfa-01', 'bolum-anasayfa-02', 'bolum-anasayfa-03', 'bolum-anasayfa-04',
-                   'bolum-anasayfa-05', 'bolum-anasayfa-06', 'bolum-anasayfa-07', 'bolum-anasayfa-08'],
-    'hizmet-mesaj-asistani.html': ['bolum-mesaj-01', 'bolum-mesaj-02', 'bolum-mesaj-03', 'bolum-mesaj-04',
-                                   'bolum-mesaj-05', None],
+# Sayfa arka plan görselleri: HER SAYFAYA TEK sabit görsel (Sinan kararı 2026-11-24).
+# Dosyalar: assets/gorseller/<ad>.webp (1920 px) ve <ad>-m.webp (900 px, mobil).
+# Dosya yoksa sayfa koyu degrade yedekle açılır, 404 oluşmaz.
+# Promptlar: assets/gorseller/SAYFA_PROMPTLARI.md
+# Eşleme TÜM sayfalar için hazırdır; koyu tema ise sadece DARK_PAGES'te açıktır.
+_SABIT_SAYFA = {
+    'index.html': 'sayfa-index', 'hakkimizda.html': 'sayfa-hakkimizda', 'neden-autonex.html': 'sayfa-hakkimizda',
+    'iletisim.html': 'sayfa-iletisim', 'sss.html': 'sayfa-sss', 'demo.html': 'sayfa-demo',
+    'sektorler.html': 'sayfa-sektorler', 'cozumler.html': 'sayfa-hizmetler', 'kvkk.html': 'sayfa-genel',
 }
+
+
+def sayfa_gorsel_adi(name):
+    """Sayfa dosya adı -> görsel adı (uzantısız). Örn: hizmet-crm.html -> sayfa-hizmet-crm."""
+    if name in _SABIT_SAYFA: return _SABIT_SAYFA[name]
+    if name.startswith(('hizmet-', 'sektor-')) and name.endswith('.html'): return 'sayfa-' + name[:-5]
+    return None
+
+
+def tum_sayfa_gorselleri():
+    """Üretilmesi gereken benzersiz görsel adları (sıralı)."""
+    ad = list(dict.fromkeys(_SABIT_SAYFA.values()))
+    ad += ['sayfa-hizmet-' + s['slug'] for s in SERVICES]
+    ad += ['sayfa-sektor-' + s['slug'] for s in SECTORS]
+    return ad
+
+
 _GORSEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'gorseller')
 
 
-def bolum_arka_plan(content, name):
-    """<main> içindeki her <section>'a bgsec sınıfı ve (dosya varsa) data-bg verir."""
-    liste = BOLUM_GORSEL.get(name)
-    if not liste: return content
-    bas = content.index('<main>'); son = content.index('</main>')
-    ana = content[bas:son]
-    sayac = [0]
-
-    def sar(m):
-        k = sayac[0]; sayac[0] += 1
-        ad = liste[k] if k < len(liste) else None
-        if not ad: return m.group(0)
-        tag = m.group(0)
-        if 'class="' in tag: tag = tag.replace('class="', 'class="bgsec ', 1)
-        else: tag = tag[:-1] + ' class="bgsec">'
-        yol = os.path.join(_GORSEL_DIR, ad + '.webp')
-        ek = f' data-bg-id="{ad}"'
-        if os.path.exists(yol):
-            ek += f' data-bg="{ad}.webp?v={os.path.getsize(yol)}"'
-            if k == 0: ek += ' data-bg-eager'
-        return tag[:-1] + ek + '>'
-    ana = re.sub(r'<section\b[^>]*>', sar, ana)
-    return content[:bas] + ana + content[son:]
+def arka_plan_katmani(name):
+    """<body> başına konacak sabit arka plan katmanı. Görsel dosyası varsa CSS değişkeni yazılır."""
+    ad = sayfa_gorsel_adi(name)
+    stil = ''
+    if ad:
+        d = os.path.join(_GORSEL_DIR, ad + '.webp'); m = os.path.join(_GORSEL_DIR, ad + '-m.webp')
+        v = []
+        if os.path.exists(d):
+            v.append(f'--bg-d:url(assets/gorseller/{ad}.webp?v={os.path.getsize(d)})')
+            if os.path.exists(m): v.append(f'--bg-m:url(assets/gorseller/{ad}-m.webp?v={os.path.getsize(m)})')
+            else: v.append(f'--bg-m:url(assets/gorseller/{ad}.webp?v={os.path.getsize(d)})')
+        if v: stil = f' style="{";".join(v)}"'
+    return f'\n  <div class="bg-fixed" aria-hidden="true"{stil}></div>'
 
 
 def dark(content, name=''):
-    """Koyu tema sayfası: hub.css (site.css'ten sonra), body sınıfı, hub.js ve bolum.js eklenir."""
-    content = bolum_arka_plan(content, name)
+    """Koyu tema sayfası: hub.css (site.css'ten sonra), body sınıfı, sabit arka plan katmanı, hub.js eklenir."""
     i = content.index('href="site.css')
     j = content.index('>', i) + 1
     content = content[:j] + f'\n  <link rel="stylesheet" href="hub.css?v={HUB_V}">' + content[j:]
-    content = content.replace('<body>', '<body class="theme-dark">', 1)
-    content = content.replace('<script src="site.js"></script>', f'<script src="site.js"></script>\n  <script src="hub.js?v={HUB_V}" defer></script>\n  <script src="bolum.js?v={HUB_V}" defer></script>', 1)
+    content = content.replace('<body>', '<body class="theme-dark">' + arka_plan_katmani(name), 1)
+    content = content.replace('<script src="site.js"></script>', f'<script src="site.js"></script>\n  <script src="hub.js?v={HUB_V}" defer></script>', 1)
     return content
