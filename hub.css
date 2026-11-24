@@ -242,7 +242,7 @@ a.hub-card:hover .hub-go { transform: translateZ(18px) translateX(3px); }
 
 /* Gövde saydam; içerik bölümleri koyu "cam" kartlar (metin her yerde okunur, WCAG AA) */
 .theme-dark .sec, .theme-dark .sec.soft, .theme-dark .hero, .theme-dark .hub-sec, .theme-dark .strip,
-.theme-dark .page-hero, .theme-dark .page-hero[class*="bg-"], .theme-dark .hub-block { background: transparent; background-image: none; }
+.theme-dark .page-hero, .theme-dark .hub-block { background: transparent; background-image: none; }
 .theme-dark main > section { padding-top: 1.1rem; padding-bottom: 1.1rem; }
 .theme-dark main > section:first-child { padding-top: 2.2rem; }
 .theme-dark main > section:last-child { padding-bottom: 3rem; }
@@ -262,8 +262,8 @@ a.hub-card:hover .hub-go { transform: translateZ(18px) translateX(3px); }
 }
 .theme-dark .hero h1, .theme-dark .page-hero h1 { text-shadow: 0 2px 22px rgba(0, 0, 0, 0.6); }
 .theme-dark .hub-block > .wrap { text-align: center; }
-.theme-dark .page-hero[class*="bg-"] { padding: 2.2rem 0 1.1rem; }
-.theme-dark .page-hero[class*="bg-"] .wrap { padding-top: 3.2rem; padding-bottom: 3rem; }
+.theme-dark .page-hero { padding: 2.2rem 0 1.1rem; }
+.theme-dark .page-hero .wrap { padding-top: 3.2rem; padding-bottom: 3rem; }
 @media (max-width: 640px) {
   .theme-dark main > section > .wrap { padding: 1.6rem 16px; border-radius: 20px; }
 }
@@ -376,3 +376,39 @@ a.hub-card:hover .hub-go { transform: translateZ(18px) translateX(3px); }
   .holo { font-size: clamp(5.5px, 1.72vw, 8.5px); }
   .holo-stage { height: 41em; }
 }
+
+
+/* ---------- Tüm sayfalar koyu tema: form, kart, simülatör, hukuki metin (2026-11-24h) ---------- */
+.theme-dark .c-card, .theme-dark .ov, .theme-dark .svc-link, .theme-dark .simulator-box, .theme-dark .sim-features-badge {
+  background: rgba(12, 20, 51, 0.66) !important; border-color: rgba(150, 175, 255, 0.28); box-shadow: none;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.theme-dark .ov:hover, .theme-dark .svc-link:hover { border-color: rgba(140, 200, 255, 0.7); }
+.theme-dark .ov p, .theme-dark .svc-link span span { color: var(--text); }
+.theme-dark .c-line { border-color: var(--line); }
+.theme-dark .c-line .di { background: rgba(120, 150, 255, 0.16); }
+.theme-dark .c-line b { color: var(--ink); }
+.theme-dark .c-line span:not(.di) { color: var(--text); }
+.theme-dark .form label { color: var(--ink); }
+.theme-dark .form input, .theme-dark .form select, .theme-dark .form textarea {
+  background: rgba(5, 9, 28, 0.78); color: var(--ink); border: 1px solid rgba(150, 175, 255, 0.38); color-scheme: dark;
+}
+.theme-dark .form input::placeholder, .theme-dark .form textarea::placeholder { color: #8E9AC0; opacity: 1; }
+.theme-dark .form select option { background: #0C1433; color: #F1F4FF; }
+.theme-dark .form input:focus, .theme-dark .form select:focus, .theme-dark .form textarea:focus { outline: 2px solid #7FD4FF; outline-offset: 1px; border-color: #7FD4FF; }
+.theme-dark .form .consent, .theme-dark .form-note, .theme-dark .form small { color: var(--muted); }
+.theme-dark .step { border-top-color: #6FA0FF; }
+.theme-dark .step em { color: #8FB3FF; }
+.theme-dark .faq h3 { color: var(--muted); }
+.theme-dark .faq summary { color: var(--ink); }
+.theme-dark .doc { background: rgba(7, 11, 32, 0.78); border: 1px solid rgba(150, 175, 255, 0.22); border-radius: 18px; padding: 2rem 2rem; }
+.theme-dark .doc th { background: rgba(120, 150, 255, 0.16); color: var(--ink); }
+.theme-dark .doc th, .theme-dark .doc td { border-color: rgba(150, 175, 255, 0.28); }
+.theme-dark .doc h2, .theme-dark .doc h3 { color: var(--ink); }
+.theme-dark .doc a { text-decoration: underline; }
+.theme-dark .sim-sidebar { background: rgba(8, 13, 38, 0.7); border-color: var(--line); }
+.theme-dark .sim-chat-area { background: transparent; }
+.theme-dark .page-hero .crumbs, .theme-dark .crumbs { color: var(--text); }
+.theme-dark .page-hero p { color: var(--text); }
+.theme-dark .sec .head p { color: var(--text); }
+@media (max-width: 640px) { .theme-dark .doc { padding: 1.2rem 1rem; } }
