@@ -22,6 +22,8 @@ body.theme-dark {
   color: var(--text);
 }
 .theme-dark a { color: var(--blue); }
+.theme-dark .btn-primary, .theme-dark .btn-wa { color: #fff; }
+.theme-dark .phones-sec .note { text-align: center; margin-top: 1.6rem; font-size: 0.85rem; color: var(--muted); }
 .theme-dark .eyebrow { color: #8FB3FF; }
 .theme-dark :focus-visible { outline: 2px solid #7FD4FF; outline-offset: 3px; }
 
@@ -84,7 +86,8 @@ body.theme-dark {
 .theme-dark .hero h1 { color: #fff; }
 .theme-dark .hero p.lead { color: var(--text); }
 
-/* Hizmet sayfası hero'su */
+/* Hizmet sayfası hero'su: metin tarafı daha koyu, okunurluk için */
+.theme-dark .page-hero.bg-hizmetler { background-image: linear-gradient(90deg, rgba(6,10,31,.88) 0%, rgba(6,10,31,.62) 50%, rgba(6,10,31,.35) 100%), linear-gradient(180deg, rgba(10,12,32,.55) 0%, rgba(6,10,31,.9) 100%), url(assets/gorseller/hero-hizmetler.webp), linear-gradient(135deg, #0A1030, #1A1450); }
 .theme-dark .page-hero .mock { background: rgba(12, 20, 51, 0.92); }
 
 /* ---------- HUB ---------- */
@@ -99,10 +102,10 @@ body.theme-dark {
   gap: 38px 64px;
 }
 .hub-4 {
-  grid-template-columns: 1fr 300px 1fr;
+  grid-template-columns: 1fr 260px 1fr;
   grid-template-areas: "n1 c n2" "n3 c n4";
-  gap: 48px 90px;
-  max-width: 1000px;
+  gap: 44px 80px;
+  max-width: 1080px;
 }
 .hub .n1 { grid-area: n1; } .hub .n2 { grid-area: n2; } .hub .n3 { grid-area: n3; } .hub .n4 { grid-area: n4; }
 .hub .n5 { grid-area: n5; } .hub .n6 { grid-area: n6; } .hub .n7 { grid-area: n7; } .hub .n8 { grid-area: n8; }

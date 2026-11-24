@@ -5,7 +5,7 @@ Stil: hub.css, davranış: hub.js (sadece DARK_PAGES sayfalarında yüklenir).
 """
 from veri import SERVICES
 
-HUB_V = '20261124a'
+HUB_V = '20261124c'
 DARK_PAGES = {'index.html', 'hizmet-mesaj-asistani.html'}
 HUB_SERVICES = {'mesaj-asistani'}
 
