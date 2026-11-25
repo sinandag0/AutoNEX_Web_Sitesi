@@ -153,6 +153,12 @@ MOCKS = {
       <div class="msg out">Merhaba, ben merkezimizin dijital asistanıyım. Adınızı ve size ulaşabileceğimiz numarayı alabilir miyim?</div>
       <div class="msg sys">Görüşme özeti WhatsApp’tan işletme sahibine gönderildi.</div></div>
       <p class="note-sm">Örnek senaryo.</p>''',
+    'website': '''<div class="mock"><div class="mock-h"><span>Site önizlemesi</span><span class="tag b">Taslak</span></div>
+      <div class="mrow"><span><b>Ana sayfa</b><small>Slogan, WhatsApp ve arama düğmeleri</small></span><span class="tag">Hazır</span></div>
+      <div class="mrow"><span><b>Hizmetler</b><small>Sizin hizmetleriniz, sizin sözlerinizle</small></span><span class="tag">Hazır</span></div>
+      <div class="mrow"><span><b>İletişim</b><small>Telefon, WhatsApp, form</small></span><span class="tag">Hazır</span></div>
+      <div class="mrow"><span><b>KVKK ve sık sorulanlar</b><small>Hukuki kontrol önerilir</small></span><span class="tag v">Kontrol</span></div></div>
+      <p class="note-sm">Örnek ekran.</p>''',
     'crm': '''<div class="mock"><div class="mock-h"><span>Müşteri takibi</span><span class="tag b">Bu hafta</span></div>
       <div class="mrow"><span><b>Yeni talep · Instagram</b><small>Temizlik hizmeti teklifi</small></span><span class="tag b">Yeni</span></div>
       <div class="mrow"><span><b>Teklif verildi · WhatsApp</b><small>Yarın tekrar aranacak</small></span><span class="tag v">Takipte</span></div>
@@ -184,7 +190,7 @@ MOCKS = {
 }
 
 def service_page(s):
-    feats = ''.join(f'<div class="feat"><h3>{t}</h3><p>{d}</p></div>' for t, d in s['features'])
+    feats = ''.join('<div class="feat"><h3>' + (f'<a href="{f[2]}">{f[0]} →</a>' if len(f) > 2 else f[0]) + f'</h3><p>{f[1]}</p></div>' for f in s['features'])
     steps = ''.join(f'<div class="step"><em>{i+1}. ADIM</em><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(s['steps']))
     secs = ''.join(f'<a class="chip" href="{sec_url(k)}">{SEC[k]["icon"]} {SEC[k]["title"]}</a>' for k in s['sectors'])
     faqs = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in s['faqs'])
@@ -307,7 +313,7 @@ def overview_services():
     </section>
     <section class="sec" style="padding-top:2rem"><div class="wrap ov-grid">{cards}</div></section>
 ''' + cta('Hangisinin işinize yarayacağını birlikte belirleyelim.', '15 dakikalık görüşmede ihtiyacınızı dinler, size özel ücretsiz demo hazırlarız.')
-    return page('Hizmetler | AutoNEX', 'AutoNEX hizmetleri: mesaj asistanı, WhatsApp çağrı merkezi, yapay zeka çağrı merkezi, CRM, video üretimi, sosyal medya yayını, yorum takibi, reklam, müşteri bulma ve operasyon takibi.', 'hizmet', '', body)
+    return page('Hizmetler | AutoNEX', 'AutoNEX hizmetleri: mesaj asistanı, WhatsApp çağrı merkezi, yapay zeka çağrı merkezi, CRM, video üretimi, sosyal medya yayını, yorum takibi, reklam, müşteri bulma, operasyon takibi ve web sitesi yapımı.', 'hizmet', '', body)
 
 def overview_sectors():
     cards = ''.join(f'<a class="ov" href="{sec_url(s["slug"])}"><span class="card-ic">{s["icon"]}</span><h3>{s["title"]}</h3><p>{s["menu"]}.</p><span class="more">İncele →</span></a>' for s in SECTORS)

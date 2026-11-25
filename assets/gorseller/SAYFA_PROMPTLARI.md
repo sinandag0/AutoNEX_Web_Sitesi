@@ -222,3 +222,12 @@ A creator studio with ring lights, a microphone and camera rig at the edges, hol
 ```
 A futuristic classroom and community hall, rows of glowing desks, holographic learning panels and connected member nodes at both sides, faceless silhouettes. Photorealistic cinematic wide shot, 16:9, deep navy blue and violet neon lighting, glowing cyan and purple accents, futuristic AI technology atmosphere, volumetric light, soft haze, ultra detailed, moody and premium. Composition for a fixed website background: the center of the frame is calm, dark and low in detail (empty space for text), the richest detail and brightest neon glow are near the left and right edges and corners. No text, no letters, no logos, no watermark, no recognizable real people (only faceless silhouettes or none).
 ```
+
+### Hizmet: Web Sitesi Yapımı
+- Dosya adı: `sayfa-hizmet-web-sitesi.jpg`
+- Sayfa: Hizmet: Web Sitesi Yapımı
+- Durum: görsel henüz üretilmedi. Şimdilik `sayfa-hizmetler` görseli kullanılıyor (`_kaynak/hub.py` içinde `_GECICI_GORSEL`). Görsel eklenince o girdiyi silin.
+- Prompt:
+```
+A modern designer workspace, floating holographic website wireframes and responsive page layouts on glass panels at both edges, a phone and a laptop screen glowing with abstract page blocks, no readable text, deep navy room. Photorealistic cinematic wide shot, 16:9, deep navy blue and violet neon lighting, glowing cyan and purple accents, futuristic AI technology atmosphere, volumetric light, soft haze, ultra detailed, moody and premium. Composition for a fixed website background: the center of the frame is calm, dark and low in detail (empty space for text), the richest detail and brightest neon glow are near the left and right edges and corners. No text, no letters, no logos, no watermark, no recognizable real people (only faceless silhouettes or none).
+```

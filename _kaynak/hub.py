@@ -6,7 +6,7 @@ Stil: hub.css, davranış: hub.js (sadece DARK_PAGES sayfalarında yüklenir).
 import os, re
 from veri import SERVICES, SECTORS
 
-HUB_V = '20261124m'
+HUB_V = '20261125a'
 DARK_PAGES = {'index.html', 'hizmet-mesaj-asistani.html'}
 HUB_SERVICES = {'mesaj-asistani'}
 
@@ -24,11 +24,12 @@ ICONS = {
     'yorum-itibar': f'<svg {_P}><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
     'reklam': f'<svg {_P}><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/></svg>',
     'satis-musteri-bulma': f'<svg {_P}><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg>',
+    'web-sitesi': f'<svg {_P}><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h6M7 16h10"/></svg>',
     'operasyon-takip': f'<svg {_P}><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
 }
 # Çekirdeğin etrafındaki 8 hizmet (grid sırasıyla: üst sol, üst orta, üst sağ, sol, sağ, alt sol, alt orta, alt sağ)
 HUB_MAIN = ['mesaj-asistani', 'sosyal-medya-yayini', 'video-icerik', 'crm', 'reklam', 'satis-musteri-bulma', 'yorum-itibar', 'cagri-merkezi']
-HUB_EXTRA = ['whatsapp-cagri-merkezi', 'operasyon-takip']
+HUB_EXTRA = ['whatsapp-cagri-merkezi', 'operasyon-takip', 'web-sitesi']
 
 
 def core(big, small):
@@ -124,17 +125,23 @@ _SABIT_SAYFA = {
 }
 
 
+# Gorseli henuz uretilmemis sayfalar simdilik baska sayfanin gorselini kullanir.
+_GECICI_GORSEL = {'sayfa-hizmet-web-sitesi': 'sayfa-hizmetler'}
+
+
 def sayfa_gorsel_adi(name):
     """Sayfa dosya adı -> görsel adı (uzantısız). Örn: hizmet-crm.html -> sayfa-hizmet-crm."""
     if name in _SABIT_SAYFA: return _SABIT_SAYFA[name]
-    if name.startswith(('hizmet-', 'sektor-')) and name.endswith('.html'): return 'sayfa-' + name[:-5]
+    if name.startswith(('hizmet-', 'sektor-')) and name.endswith('.html'):
+        ad = 'sayfa-' + name[:-5]
+        return _GECICI_GORSEL.get(ad, ad)
     return None
 
 
 def tum_sayfa_gorselleri():
     """Üretilmesi gereken benzersiz görsel adları (sıralı)."""
     ad = list(dict.fromkeys(_SABIT_SAYFA.values()))
-    ad += ['sayfa-hizmet-' + s['slug'] for s in SERVICES]
+    ad += ['sayfa-hizmet-' + s['slug'] for s in SERVICES if 'sayfa-hizmet-' + s['slug'] not in _GECICI_GORSEL]
     ad += ['sayfa-sektor-' + s['slug'] for s in SECTORS]
     return ad
 

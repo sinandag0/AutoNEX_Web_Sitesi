@@ -3,7 +3,7 @@
 AutoNEX’in kurumsal sitesi. Açık temalı, çok sayfalı statik site. Vercel’de `main` dalından yayınlanır.
 
 ## Yapı
-- `index.html` kısa ana sayfa, `cozumler.html` hizmetler genel bakış, `hizmet-*.html` 10 hizmet sayfası, `sektorler.html` ve `sektor-*.html` 7 sektör sayfası
+- `index.html` kısa ana sayfa, `cozumler.html` hizmetler genel bakış, `hizmet-*.html` 11 hizmet sayfası, `sektorler.html` ve `sektor-*.html` 7 sektör sayfası
 - `demo.html` ücretsiz demo talebi, `hakkimizda.html`, `sss.html`, `iletisim.html`
 - `kvkk.html`, `gizlilik.html`, `hizmet-sozlesmesi.html` yasal TASLAKLAR (sarı alanlar doldurulmalı, avukat onayı gerekli)
 - `neden-autonex.html` eski adres, `hakkimizda.html`’ye yönlenir

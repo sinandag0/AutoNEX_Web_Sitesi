@@ -145,7 +145,7 @@ SERVICES = [
         'features': [
             ('Haritalardan aday bulma', 'Google Haritalar’dan bölgenizdeki uygun işletmeler listelenir.'),
             ('Onay ekranı', 'Hangi adaya ulaşılacağına siz karar verirsiniz.'),
-            ('Örnek web sitesi', 'Web sitesi olmayan işletmelere örnek site hazırlanabilir.'),
+            ('Örnek web sitesi', 'Web sitesi olmayan işletmelere örnek site hazırlanabilir.', 'hizmet-web-sitesi.html'),
             ('İş birliği teklifi', 'Doğru marka ve iletişim kişisi bulunup teklif hazırlanır.'),
             ('Gelen teklife cevap', 'Gelen iş teklifi araştırılır, fiyat seçenekleriyle taslak cevap hazırlanır.'),
             ('Anlık talep bildirimi', 'Formdan gelen her yeni talep Telegram ve e-postayla size ulaşır.'),
@@ -171,6 +171,25 @@ SERVICES = [
         'sectors': ['egitim-topluluk', 'icerik-ureticileri', 'eticaret', 'temizlik-yerel-hizmet'],
         'faqs': [('Muhasebe programımın yerini mi alıyor?', 'Hayır. Mevcut düzeninizin yanında takip ve hatırlatma işini yapar.'), ('Bildirimler nereye gelir?', 'E-posta, WhatsApp veya Telegram. Hangisini tercih ederseniz.'), ('Bir otomasyon durursa ne olur?', 'Sağlık izleme bunu yakalar ve hem size hem bize haber verir.')],
         'mock': 'monitor',
+    },
+    {
+        'slug': 'web-sitesi', 'icon': '🌐', 'title': 'Web Sitesi Yapımı', 'menu': 'İşletmenize özel, hızlı ve telefona uygun site',
+        'h1': 'İşletmenizin kendi web sitesi olsun',
+        'lead': 'İşletmenize özel, çok sayfalı, telefonda rahat açılan ve hızlı bir web sitesi hazırlıyoruz. Hizmetleriniz, hakkınızda, iletişim, sık sorulanlar ve KVKK aydınlatma metni hazır gelir. Müşteri sizi aradığında bulur, tek dokunuşla WhatsApp’tan yazar.',
+        'features': [
+            ('Çok sayfalı, işletmeye özel', 'Ana sayfa, hizmetler veya ürünler, hakkımızda, iletişim ve sık sorulanlar. Metinler sizin işinize göre yazılır.'),
+            ('Telefona uygun ve hızlı', 'Küçük ekranda rahat okunur, hızlı açılır. Dış takip aracı ve çerez kullanmayız.'),
+            ('WhatsApp butonu ve form', 'Ziyaretçi tek dokunuşla WhatsApp’tan yazar, arar veya iletişim formunu doldurur.'),
+            ('KVKK aydınlatma metni', 'KVKK sayfası bilgilerinizle hazırlanır. Yayına almadan önce hukuki kontrol önerilir.'),
+            ('Google’da bulunabilirlik', 'Sayfa başlıkları, açıklamalar, paylaşım görseli ve site haritası gibi temel SEO ayarları yapılır.'),
+            ('Sektöre uygun tasarım', 'Açık kurumsal, koyu modern veya sıcak yerel esnaf görünümü arasından işinize uyanı seçersiniz.'),
+            ('İçerik güncelleme desteği', 'Fiyat, saat veya yeni bir hizmet eklemek istediğinizde bize yazarsınız, güncelleriz.'),
+            ('Alan adı ve yayına alma', 'Alan adı seçiminde ve sitenin yayına alınmasında yanınızda oluruz.'),
+        ],
+        'steps': [('Bilgileriniz', 'İşletme adı, hizmetler, iletişim bilgileri, logo ve fotoğraflarınızı alırız.'), ('Taslak', 'Sitenin önizlemesini hazırlar, size gösteririz.'), ('Düzeltme', 'İstediğiniz değişiklikleri işleyip onayınızı alırız.'), ('Yayın', 'Alan adınızı bağlar, siteyi yayına alırız. Sonrasında güncelleme desteği sürer.')],
+        'sectors': ['guzellik-klinik', 'temizlik-yerel-hizmet', 'otel-turizm', 'emlak'],
+        'faqs': [('Alan adı kimde kalır?', 'Alan adı sizin adınıza alınır. Site size aittir, istediğiniz zaman başka yere taşıyabilirsiniz.'), ('İçerik değişikliği nasıl yapılır?', 'Değişikliği bize WhatsApp veya e-postayla yazarsınız. Fiyat, saat, yeni hizmet gibi güncellemeleri biz işleriz.'), ('Henüz sitem yok, ne lazım?', 'İşletme adı, hizmetleriniz, telefon ve adres bilgisi yeterli. Logo ve fotoğraf varsa ekleriz, yoksa birlikte çözüm buluruz.'), ('Mevcut sitemi yenileyebilir misiniz?', 'Evet. Mevcut sitenizin içeriğini alıp yeni tasarımla, telefona uygun şekilde yeniden hazırlayabiliriz.'), ('Ne kadar sürede hazır olur?', 'Bilgiler hazır olduğunda birkaç gün içinde önizleme gösteririz. Süre, istediğiniz sayfa ve içeriğe göre değişir.')],
+        'mock': 'website',
     },
 ]
 
