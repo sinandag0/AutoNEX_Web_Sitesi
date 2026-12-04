@@ -221,6 +221,7 @@ def service_page(s):
             <div class="actions"><a class="btn btn-primary" href="demo.html">Ücretsiz demo isteyin →</a><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp’tan sorun</a></div>
           </div>
         </div>'''
+    faq_bottom = s['slug'] == 'web-sitesi'  # sektör bölümü yok, SSS en altta (Sinan, 2026-12-04)
     body = f'''    <section class="page-hero left">
       <div class="wrap">
         {hero_grid}
@@ -235,7 +236,7 @@ def service_page(s):
     </section>
 
 {steps_block}
-    <section class="sec">
+''' + (f'''    <section class="sec">
       <div class="wrap grid2 align-start">
         <div>
           <span class="eyebrow">Kimler için?</span>
@@ -248,14 +249,20 @@ def service_page(s):
         </div>
       </div>
     </section>
-''' + cta(f'{s["title"]} işletmenizde nasıl çalışır, görün.', 'Bilgilerinizle hazırlanmış ücretsiz bir demo gösterelim. Satın alma zorunluluğu yok.') + f'''
+''' if not faq_bottom else '') + cta(f'{s["title"]} işletmenizde nasıl çalışır, görün.', 'Bilgilerinizle hazırlanmış ücretsiz bir demo gösterelim. Satın alma zorunluluğu yok.') + f'''
     <section class="sec" style="padding-top:0">
       <div class="wrap" style="text-align:center">
         <span class="eyebrow">Diğer hizmetler</span>
         <div class="chips">{others}</div>
       </div>
     </section>
-'''
+''' + (f'''    <section class="sec" style="padding-top:0">
+      <div class="wrap" style="max-width:820px">
+        <div class="head"><span class="eyebrow">Sık sorulanlar</span></div>
+        <div class="faq tight">{faqs}</div>
+      </div>
+    </section>
+''' if faq_bottom else '')
     return page(f'{s["title"]} | AutoNEX', s['lead'][:155], 'hizmet', '', body)
 
 def sector_page(s):
