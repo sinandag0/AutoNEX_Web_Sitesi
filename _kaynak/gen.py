@@ -356,7 +356,9 @@ for fn in sorted(os.listdir(os.path.join(HERE, 'pages'))):
     title, desc, active, scripts = [x.strip() for x in m.group(1).split('||')]
     body = raw[m.end():].replace('{{WA}}', WA).replace('{{SERVICE_CARDS}}', ''.join(card(s) for s in SERVICES)).replace('{{HUB}}', hub_home()).replace('{{HOLO}}', holo_home())
     for k, v in LINKMAP.items(): body = body.replace(k, v)
-    write(fn, page(title, desc, active, scripts, body)); n += 1
+    html = page(title, desc, active, scripts, body)
+    if fn == '404.html': html = html.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="/">', 1)  # alt dizinlerde de doğru yüklensin
+    write(fn, html); n += 1
 for s in SERVICES: write(svc_url(s['slug']), service_page(s)); n += 1
 for s in SECTORS: write(sec_url(s['slug']), sector_page(s)); n += 1
 write('cozumler.html', overview_services()); write('sektorler.html', overview_sectors()); n += 2
